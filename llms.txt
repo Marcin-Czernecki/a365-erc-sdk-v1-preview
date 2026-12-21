@@ -12,7 +12,6 @@
 
 - [Reference](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference.md): Every public function, class and model of altium_api.v1.
 - [load_design_data](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/load_design_data.md): Loads the design or upload named in the runner inputs and returns its design data snapshot.
-- [ValidationResult](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/ValidationResult.md): Collects the violations a check finds and converts them to the runner response.
 - [DesignData](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignData.md): Represents the design data extracted from a design project.
 - [DesignSchematicModel](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicModel.md): The schematic portion of the design, containing components and nets for the requested variant selection.
 - [DesignComponent](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md): Represents a component in the design.
@@ -31,6 +30,7 @@
 - [DesignCustomCheckConfigurationItem](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignCustomCheckConfigurationItem.md): Represents a custom check configuration item in the design.
 - [DesignStringHeuristic](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignStringHeuristic.md): A value inferred from schematic data, together with the confidence in that inference.
 - [DesignBooleanHeuristic](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignBooleanHeuristic.md): A value inferred from schematic data, together with the confidence in that inference.
+- [ValidationResult](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/ValidationResult.md): Collects the violations a check finds and converts them to the runner response.
 
 ## Optional
 
