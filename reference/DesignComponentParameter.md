@@ -4,8 +4,8 @@ Represents a parameter associated with a component.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`name`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponentParameter.md#name) | `str` | The name of the parameter. |
-| [`value`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponentParameter.md#value) | `str \| None` | The value of the parameter. |
+| [`name`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponentParameter.md#name) | `str` | Key used to look up a component property, such as `Voltage` or `Tolerance`. |
+| [`value`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponentParameter.md#value) | `str \| None` | Text stored for the property, including any units or symbols such as `16V` or `5%`. |
 
 ## Fields
 
@@ -13,10 +13,17 @@ Represents a parameter associated with a component.
 
 **Type:** `str`
 
-The name of the parameter.
+Key used to look up a component property, such as `Voltage` or `Tolerance`.
+
+The SDK [merges component and part parameters](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#parameters)
+without regard to case. Different names, such as `Voltage` and `Voltage Rating`,
+are still separate keys.
 
 ### value
 
 **Type:** `str | None`
 
-The value of the parameter.
+Text stored for the property, including any units or symbols such as `16V` or `5%`.
+
+A named parameter can have a missing or blank value. Use `(parameter.value or "").strip()`
+when a check requires nonblank text.

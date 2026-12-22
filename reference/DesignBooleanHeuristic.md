@@ -8,8 +8,8 @@ Also importable as `BooleanHeuristic`.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`confidence`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignBooleanHeuristic.md#confidence) | `str` | Confidence in the inferred value, or UNKNOWN when unavailable. |
-| [`value`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignBooleanHeuristic.md#value) | `bool \| None` | The inferred value, or null when it could not be determined. |
+| [`confidence`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignBooleanHeuristic.md#confidence) | `str` | How much confidence the service assigns to the answer, independently of whether it is positive or negative. |
+| [`value`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignBooleanHeuristic.md#value) | `bool \| None` | The inferred answer to a yes-or-no question, or `None` if no answer is available. |
 
 ## Fields
 
@@ -17,14 +17,17 @@ Also importable as `BooleanHeuristic`.
 
 **Type:** `str`
 
-Confidence in the inferred value, or UNKNOWN when unavailable. Known values: UNKNOWN, LOW, MEDIUM, HIGH. New values may be added; clients must tolerate unknown values.
+How much confidence the service assigns to the answer, independently of whether it is positive or negative.
 
-The confidence label the service assigned to this inference.
+Known levels are `HIGH`, `MEDIUM`, `LOW` and `UNKNOWN`. An answer of `True`
+or `False` can still have `UNKNOWN` confidence. Allow for new levels.
+See [Working with inferred values](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md#working-with-inferred-values).
 
 ### value
 
 **Type:** `bool | None`
 
-The inferred value, or null when it could not be determined.
+The inferred answer to a yes-or-no question, or `None` if no answer is available.
 
-False is a known result; None means the value could not be determined.
+`False` is a negative answer, not a missing one. Use `result.value is False`
+to select only negative answers. `not result.value` would also match `None`.
