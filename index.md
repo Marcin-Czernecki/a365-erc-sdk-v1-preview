@@ -6,26 +6,25 @@ project data and report violations against specific design objects.
 ## How a check runs
 
 Each script must define `onExecute(context, input_parameters)`. Altium 365
-calls this function and supplies the execution context and input parameters,
-including the project ID.
+calls it once per run. `context` provides access to Altium 365, and
+`input_parameters` contains the run inputs, including the project ID.
 
-1. Pass both arguments to [load_design_data](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/load_design_data.md) to load the design snapshot.
-2. Apply the rule to the components, pins or nets in `project.schematic_model`.
-3. For each violation, call `result.add_violation()` with a description and the affected object.
-4. Return a [ValidationResult](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/ValidationResult.md). If the check finds no violations, return an empty result.
+1. Pass both arguments to [load_design_data](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/load_design_data.md) to load the design.
+2. Apply your rule to the components, pins or nets in `project.schematic_model`.
+3. For each violation, call [result.add_violation()](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/ValidationResult.md#add_violation) with a message and the affected object. Pass the object itself, not its ID or designator.
+4. Return the [ValidationResult](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/ValidationResult.md), even if it is empty.
 
 ## Create and test a check
 
 1. In your Altium 365 workspace, open **Admin > Customization > Electrical Rule Checks**.
-2. Select **Add** and name the check **Required voltage rating**.
+2. Select **Add** and name the check **Required Voltage parameter**.
 3. In the **Assigned** column for the new check, select **Assign > Create Script**.
 
-![Custom ERC check creation dialog](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-1-43308dfed9afe9e2c887b8186ca2d7d7.jpg)
+![Electrical Rule Checks list with the Assign menu open](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-1-43308dfed9afe9e2c887b8186ca2d7d7.jpg)
 
 :::note
-When you select **Create Script**, Altium 365 opens the editor with a default
-script. When run, the script reports a violation against the first component
-it finds in the schematic, regardless of the component's properties.
+The editor opens with a default script. It always reports a violation on the
+first component, so you can confirm that reporting works.
 :::
 
 ### Test violation reporting
@@ -59,10 +58,10 @@ project with at least one schematic component. Select **Run**.
 
 ### Verify the result
 
-![Console and Response tabs](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-3-ec8bbb29b2f819c5ad62a12fa16b5836.jpg)
-
 **Console** displays output from `print()`. The line `Components: 42`, for
 example, indicates that the base design contains 42 components.
+
+![Console and Response tabs](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-3-ec8bbb29b2f819c5ad62a12fa16b5836.jpg)
 
 **Response** displays the script result. For a design with at least one
 component, the `violations` field contains `Test violation: first component`.
@@ -70,52 +69,12 @@ component, the `violations` field contains `Test violation: first component`.
 If the component count is zero, the script returns an empty result. If the
 schematic model is unavailable, the script raises an error.
 
-## Understand the building blocks
-
-### Script entry point
-
-The runner calls `onExecute(context, input_parameters)` once per execution.
-`context` provides access to Altium 365. `input_parameters` is a dictionary
-containing the inputs for the run, including the `ProjectId` entered in **Test Run**.
-Pass both arguments directly to the loader.
-
-### Loading a design
-
-`load_design_data(context, input_parameters)` returns a [DesignData](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignData.md)
-snapshot. By default, `project.schematic_model` contains the base design.
-To check a specific assembly variant, pass its name as a keyword argument:
-
-```python
-project = load_design_data(context, input_parameters, variant_name="Production")
-```
-
-Use a variant name defined in the project. The selection affects the schematic
-model, not the list of variants in `project.variants`.
-
-### Returning the result
-
-Create one `ValidationResult()` per run. Each violation added to it becomes
-part of the response. Return the object from `onExecute`; the runner calls
-`to_result()` to convert it to a dictionary. The `violations` entry contains
-a JSON string. An empty result produces `"[]"`.
-
-### Reporting a violation
-
-Pass a message and the affected component, pin, net or variant to
-[add_violation](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/ValidationResult.md#add_violation). Pass the object
-itself rather than its ID or designator.
-
-```python
-result.add_violation("Missing voltage rating", component)
-```
-
-The message describes the problem. The object identifies where it occurred.
-
-## Main APIs to learn first
+## Work with design data
 
 ### Design data
 
-The `project` object lists the schematic sheets in `project.schematics` and
+`load_design_data` returns a [DesignData](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignData.md) object, named
+`project` in these examples. It lists the schematic sheets in `project.schematics` and
 the design variants in `project.variants`. Project settings are available
 in `project.configuration`.
 
@@ -123,9 +82,9 @@ For electrical checks, use `project.schematic_model` to access components,
 pins and nets.
 
 The script in [Test violation reporting](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/index.md#test-violation-reporting) assigns
-`project.schematic_model` to `model`. To try one of the examples below,
-insert it in that script just above `result = ValidationResult()`, at the
-same indentation level.
+`project.schematic_model` to `model`. To try one of the next three
+examples, insert it in that script just above `result = ValidationResult()`, at
+the same indentation level.
 
 ### Components, pins and nets
 
@@ -178,11 +137,23 @@ for net in model.nets:
 Nets omitted from this list are not necessarily signal nets. The classification
 may be unavailable or the confidence may be lower than `HIGH`.
 
-## A practical development flow
+### Check a specific variant
+
+By default, `project.schematic_model` contains the base design. To check a
+specific assembly variant, pass its name as a keyword argument:
+
+```python
+project = load_design_data(context, input_parameters, variant_name="Production")
+```
+
+Use a variant name defined in the project. The selection affects the schematic
+model, not the list of variants in `project.variants`.
+
+## Write your own check
 
 1. Select the objects the rule applies to and confirm that the script finds them.
 2. Inspect the relevant properties in **Console** before writing the validation logic.
-3. Define the condition that constitutes a violation and attach each finding to the affected object.
+3. Define what counts as a violation, and report it on the affected object.
 4. Test the rule with a known passing case and a known failing case.
 
 ### Check a required parameter
@@ -190,8 +161,8 @@ may be unavailable or the confidence may be lower than `HIGH`.
 Replace the test script with the following rule. Set `TARGET` to the
 designator of the component to check. The default is `U1`.
 
-The rule matches the parameter name `Voltage` without regard to case.
-It requires a nonblank value but does not validate the numeric rating or units.
+The rule looks for a parameter named `Voltage`, ignoring case. It checks that
+the value is not blank, but does not check the number or units.
 
 ```python
 from altium_api.v1 import ValidationResult, load_design_data
@@ -235,15 +206,15 @@ For `TARGET = "U1"`, the possible outcomes are:
 * **Violation:** `U1 requires a Voltage parameter` means the parameter is missing, has no value or contains only whitespace.
 * **Pass:** A positive component count and `"[]"` in `violations` indicate that every matching component has a nonblank value.
 
-## Good practices for customer scripts
+## Best practices
 
 * Keep `onExecute` focused on loading data and returning the result. Put each rule in a separate function so it can be tested independently.
 * Distinguish missing data from a passing check. If a rule requires a schematic model, report an error when the model is unavailable.
-* Check inferred values explicitly. `False` is a negative result, while `None` means no result is available. Choose a confidence level appropriate for the rule.
+* Check inferred values explicitly. `False` means no. `None` means the result is unavailable. Choose a confidence level appropriate for the rule.
 * Use `print()` for diagnostic output in **Console**. Use `add_violation()` for findings that belong in **Response**.
 * Attach each finding to the most specific object available. For example, report a pin connection issue against the pin rather than the entire component.
 
-## What to read next
+## Next steps
 
 * [Design Model](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md) explains how to select a variant, follow electrical connections and handle unavailable data.
 * [Custom Validation](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/checks.md) describes which objects a check can report and how the runner groups violations.
