@@ -1,6 +1,6 @@
 # ValidationResult
 
-Collects the violations a check finds and converts them to the runner response. Create one per run and return it from `onExecute`. See [Custom Validation](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/checks.md).
+Collects the violations a check finds and converts them to the runner response. Create one per run and return it from `onExecute`. See [Report violations](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/checks.md).
 
 ```python
 ValidationResult()

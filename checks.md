@@ -1,8 +1,7 @@
-# Custom Validation
+# Report violations
 
-Use `ValidationResult` from `altium_api.v1` to report what a rule found and
-which design objects need attention. Create one result per run and return it
-from `onExecute`, even when the design passes every check.
+Use `ValidationResult` to report the problems your check finds. Create one result
+per run, add a violation for each problem, and return the result from `onExecute`.
 
 ```python
 from altium_api.v1 import ValidationResult, load_design_data
@@ -10,27 +9,40 @@ from altium_api.v1 import ValidationResult, load_design_data
 
 def onExecute(context, input_parameters):
     project = load_design_data(context, input_parameters)
+    model = project.schematic_model
+    if model is None:
+        raise RuntimeError("No schematic model is available for this project")
+
     result = ValidationResult()
-    if project.schematic_model is None:
-        return result
-    for component in project.schematic_model.components or ():
+    for component in model.components:
         if not (component.designator or "").strip():
             result.add_violation("Component has no designator", component)
     return result
 ```
 
-## Validation
+If the check finds no problems, return the empty result. If the check can't run,
+raise an error. Otherwise, it looks as if the design passed.
 
-See [`ValidationResult`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/ValidationResult.md) for the method signatures.
+## Add a violation
 
-`add_violation(violation_reason, obj)` attaches a human-readable reason to a
-v1 component, net, pin, or variant. Pass the object itself, not
-its ID. Unsupported objects raise `TypeError`.
+Call `add_violation()` with a message and the object that has the problem:
 
-A pin violation carries the variant ID and name when the owner is a fitted variation
-or the schematic was loaded with a filter matching one catalog variant. Unfiltered
-schematic rows have no per-row variant field; the SDK does not guess it from a pin ID.
+```python
+result.add_violation("Component has no designator", component)
+```
 
-`to_result()` groups findings by document and reason. It returns a dictionary
-whose `violations` value is a JSON string; an empty result contains `"[]"`.
-The runner calls this method when you return a `ValidationResult`.
+The object can be a component, pin, net or variant. Pass the object itself, not
+its ID. Any other type raises `TypeError`.
+
+## What the result contains
+
+Altium 365 converts the returned result to JSON. Violations on the same schematic
+sheet with the same message are grouped together. If there are no violations, the
+list is empty (`[]`).
+
+A component or pin violation also includes the variant ID and name in these cases:
+
+* You loaded a specific variant.
+* The component is the fitted part from a variation, or the pin belongs to one.
+
+For method details, see [ValidationResult](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/ValidationResult.md).

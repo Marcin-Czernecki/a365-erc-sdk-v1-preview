@@ -220,5 +220,5 @@ For `TARGET = "U1"`, the possible outcomes are:
 ## Next steps
 
 * [Design Model](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md) explains how to select a variant, follow electrical connections and handle missing data.
-* [Custom Validation](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/checks.md) describes which objects a check can report and how the runner groups violations.
+* [Report violations](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/checks.md) describes which objects a check can report and how the runner groups violations.
 * [SDK reference](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference.md) lists the functions, models and fields in `altium_api.v1`, including their types and examples.
