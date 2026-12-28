@@ -19,10 +19,10 @@ calls it once per run. `context` provides access to Altium 365, and
 ## Create and test a check
 
 1. In your Altium 365 workspace, open **Admin > Customization > Electrical Rule Checks**.
-2. Select **Add** and name the check **Required Voltage parameter**.
-3. In the **Assigned** column for the new check, select **Assign > Create Script**.
+2. Select **Add Check** and name the check **Required Voltage parameter**.
+3. In the **Implementation** column for the new check, select **Select implementation > Script**.
 
-![Electrical Rule Checks list with the Assign menu open](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-1-43308dfed9afe9e2c887b8186ca2d7d7.jpg)
+![Electrical Rule Checks list with the Implementation menu open](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-1-d0209661ffc43610a04bd6932389bf14.png)
 
 :::note
 The editor opens with a default script. It always reports a violation on the
