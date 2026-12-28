@@ -90,7 +90,7 @@ Use `component.category.value` to target a particular kind of component. Check
 | `Resistor` | `NetTie`, `Resistor`, `Thermistor`, `Varistor` |
 | Same as the category | `Antenna`, `Battery`, `Cable`, `Capacitor`, `Connector`, `Display`, `Fiducial`, `Filter`, `Fuse`, `Graphical`, `Meter`, `Motor`, `PCBModule`, `PowerSupply`, `Relay`, `Switch`, `TestPoint`, `Transformer`, `Transistor`, `Unknown`, `VacuumTube` |
 
-Values are case-sensitive. `"Unknown"` is a string, not Python's `None`. Allow for new values.
+Values are case-sensitive. `Unknown` means that Altium 365 could not identify the category.
 
 ### group
 

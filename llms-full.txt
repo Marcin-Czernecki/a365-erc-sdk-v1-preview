@@ -723,7 +723,7 @@ Use `component.category.value` to target a particular kind of component. Check
 | `Resistor` | `NetTie`, `Resistor`, `Thermistor`, `Varistor` |
 | Same as the category | `Antenna`, `Battery`, `Cable`, `Capacitor`, `Connector`, `Display`, `Fiducial`, `Filter`, `Fuse`, `Graphical`, `Meter`, `Motor`, `PCBModule`, `PowerSupply`, `Relay`, `Switch`, `TestPoint`, `Transformer`, `Transistor`, `Unknown`, `VacuumTube` |
 
-Values are case-sensitive. `"Unknown"` is a string, not Python's `None`. Allow for new values.
+Values are case-sensitive. `Unknown` means that Altium 365 could not identify the category.
 
 ### group
 
@@ -1451,8 +1451,7 @@ How the variant changes the component compared with the base design.
 | `NOT_FITTED` | The assembly omits the component. |
 | `ALTERNATE` | A different component replaces the original. |
 
-`"NONE"` is a string, not Python's `None`. Allow for new values. Do not treat
-an unrecognized value as `ALTERNATE`.
+Do not treat an unrecognized value as `ALTERNATE`.
 
 ### no_variant_component
 
@@ -1568,7 +1567,7 @@ Controls whether a violation is reported and which severity it receives.
 | `ERROR` | Report an error. |
 | `FATAL` | Report a fatal error. |
 
-Allow for new levels. Do not interpret an unfamiliar value as `NO_REPORT`.
+Do not interpret an unfamiliar value as `NO_REPORT`.
 
 ### name
 
@@ -1601,7 +1600,7 @@ Also importable as `StringHeuristic`.
 
 How confident Altium 365 is in the label. Even a `HIGH` confidence label can be wrong.
 
-Known levels are `HIGH`, `MEDIUM`, `LOW` and `UNKNOWN`. Allow for new levels. See
+Known levels are `HIGH`, `MEDIUM`, `LOW` and `UNKNOWN`. See
 [Use inferred values](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md#use-inferred-values) for how to use confidence
 in a check.
 
@@ -1638,7 +1637,7 @@ Also importable as `BooleanHeuristic`.
 How confident Altium 365 is in the answer, whether it is `True` or `False`.
 
 Known levels are `HIGH`, `MEDIUM`, `LOW` and `UNKNOWN`. An answer of `True`
-or `False` can still have `UNKNOWN` confidence. Allow for new levels.
+or `False` can still have `UNKNOWN` confidence.
 See [Use inferred values](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md#use-inferred-values).
 
 ### value
