@@ -20,8 +20,8 @@ calls it once per run. `context` provides access to Altium 365, and
 
    ![Validation tab with the Electrical Rule Checks list](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-1-26f61801d5558ff5a17bac43033f5874.png)
 
-2. Select **Add**. A new check named **Default Name** appears in the list. Rename it **Required Voltage parameter**.
-3. In the **Check** column for the new check, select **Assign > Create Script**. This guide does not cover **Create Text Rule**.
+2. Select **Add**. A new check named **Default Name** appears in the list.
+3. In the **Check** column for the new check, select **Assign > Create Script**.
 
    ![Assign menu with the Create Script and Create Text Rule options](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-2-b591a5fde9fed46753d8781651392cd8.png)
 
@@ -74,6 +74,36 @@ component, the `violations` entry contains `Test violation: first component`.
 
 If the component count is zero, the script returns an empty result. If the
 schematic model is unavailable, the script raises an error.
+
+### View the violation on the schematic
+
+You can also test a saved check from the **Validation** tab and open the
+violation in the design.
+
+1. Return to **Admin > Extension Points > Project** and select the **Validation** tab.
+2. Open the three-dot menu for the check and select **Test**.
+
+   ![Three-dot menu of a check with the Test option](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-6-d940e58f2ec53833d6c8430510118b0d.png)
+
+3. Select a project in the **Value** list, then select **Test**. A notification shows that the check is running.
+
+   ![Test Script dialog with the ProjectId parameter](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-7-228ce3498cc7872741d12e8b3ecd742a.png)
+
+4. When the notification changes to **Run successful**, select **Open Design**.
+
+   ![Run successful notification with the Open Design button](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-8-90fece3a98f9c67f7af0156037915feb.png)
+
+:::note
+**Run successful** means that the script finished without a runtime exception. It
+does not mean that the design has no violations.
+:::
+
+The design opens at the violation, with the affected object highlighted on the
+schematic. The **ERC Report** panel shows the message, the report level, the check
+name and the affected objects. The example below shows the violation from the
+default script.
+
+![Schematic with component C1 highlighted and the ERC Report panel open](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-9-fe945e647c9c5b06a6c31ce460a06c2e.png)
 
 ## Work with design data
 
