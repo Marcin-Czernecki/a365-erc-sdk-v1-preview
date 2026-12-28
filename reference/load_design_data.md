@@ -17,7 +17,7 @@ def load_design_data(
 | Name | Type | Description |
 | --- | --- | --- |
 | `context` | `ExecutionContext` | The execution context the runner passes to `onExecute`. |
-| `input_parameters` | `dict` | The input dictionary the runner passes to `onExecute`. It names the project (`project_id` or `design_id`) or upload (`upload_id`), and optionally `project_revision_id`. |
+| `input_parameters` | `dict` | The input dictionary the runner passes to `onExecute`, or your own. It must contain `project_id` or `upload_id`. If it contains both, the upload is loaded. To load a specific project revision, add `project_revision_id`. `design_id` is another name for `project_id` and is used if both are present. Keys can also be in camelCase or PascalCase, such as `projectId` or `ProjectId`. |
 | `variant_name` | `str \| None` | The name of the variant to load. Omit both selectors, or leave them blank, for the base design. |
 | `variant_id` | `str \| None` | The ID of the variant to load. |
 

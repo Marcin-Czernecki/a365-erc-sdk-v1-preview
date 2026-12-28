@@ -7,16 +7,28 @@ components, pins and nets. To report violations, see [Custom Validation](https:/
 
 ### Choose a design
 
-`load_design_data(context, input_parameters)` returns a [DesignData](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignData.md)
-object. **Test Run** supplies `ProjectId`, so you can pass `input_parameters` unchanged.
+When your check runs, Altium 365 puts the project ID in `input_parameters`. Pass
+`input_parameters` to the loader to load that project:
 
-| Key in `input_parameters` | Use |
+```python
+project = load_design_data(context, input_parameters)
+```
+
+The loader returns a [DesignData](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignData.md) object.
+
+To load a different design, pass your own dictionary instead:
+
+```python
+project = load_design_data(context, {"project_id": "YOUR-PROJECT-ID"})
+```
+
+The keys in the dictionary depend on what you want to load:
+
+| What to load | Keys |
 | --- | --- |
-| `project_id` or `design_id` | Load a project by its GUID or full Altium 365 resource ID (GRID). If you supply both, `design_id` is used. |
-| `project_revision_id` | Load a specific project revision. Ignored for uploads. |
-| `upload_id` | Load an uploaded design. Takes precedence over the project keys. |
-
-You can also write the keys in camelCase or PascalCase, such as `projectId` or `ProjectId`.
+| A project | `project_id` |
+| A specific revision of a project | `project_id` and `project_revision_id` |
+| An uploaded design | `upload_id` |
 
 ### Choose a variant
 

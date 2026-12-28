@@ -238,16 +238,28 @@ components, pins and nets. To report violations, see [Custom Validation](https:/
 
 ### Choose a design
 
-`load_design_data(context, input_parameters)` returns a [DesignData](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignData.md)
-object. **Test Run** supplies `ProjectId`, so you can pass `input_parameters` unchanged.
+When your check runs, Altium 365 puts the project ID in `input_parameters`. Pass
+`input_parameters` to the loader to load that project:
 
-| Key in `input_parameters` | Use |
+```python
+project = load_design_data(context, input_parameters)
+```
+
+The loader returns a [DesignData](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignData.md) object.
+
+To load a different design, pass your own dictionary instead:
+
+```python
+project = load_design_data(context, {"project_id": "YOUR-PROJECT-ID"})
+```
+
+The keys in the dictionary depend on what you want to load:
+
+| What to load | Keys |
 | --- | --- |
-| `project_id` or `design_id` | Load a project by its GUID or full Altium 365 resource ID (GRID). If you supply both, `design_id` is used. |
-| `project_revision_id` | Load a specific project revision. Ignored for uploads. |
-| `upload_id` | Load an uploaded design. Takes precedence over the project keys. |
-
-You can also write the keys in camelCase or PascalCase, such as `projectId` or `ProjectId`.
+| A project | `project_id` |
+| A specific revision of a project | `project_id` and `project_revision_id` |
+| An uploaded design | `upload_id` |
 
 ### Choose a variant
 
@@ -481,7 +493,7 @@ def load_design_data(
 | Name | Type | Description |
 | --- | --- | --- |
 | `context` | `ExecutionContext` | The execution context the runner passes to `onExecute`. |
-| `input_parameters` | `dict` | The input dictionary the runner passes to `onExecute`. It names the project (`project_id` or `design_id`) or upload (`upload_id`), and optionally `project_revision_id`. |
+| `input_parameters` | `dict` | The input dictionary the runner passes to `onExecute`, or your own. It must contain `project_id` or `upload_id`. If it contains both, the upload is loaded. To load a specific project revision, add `project_revision_id`. `design_id` is another name for `project_id` and is used if both are present. Keys can also be in camelCase or PascalCase, such as `projectId` or `ProjectId`. |
 | `variant_name` | `str \| None` | The name of the variant to load. Omit both selectors, or leave them blank, for the base design. |
 | `variant_id` | `str \| None` | The ID of the variant to load. |
 
