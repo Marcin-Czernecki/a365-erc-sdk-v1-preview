@@ -60,13 +60,16 @@ project with at least one schematic component. Select **Run**.
 
 ### Verify the result
 
-**Console** displays output from `print()`. The line `Components: 42`, for
-example, indicates that the base design contains 42 components.
+**Console** displays output from `print()`, along with progress messages from
+the loader. In this example, `Components: 3` means that the base design
+contains three components.
 
-![Console and Response tabs](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-3-ec8bbb29b2f819c5ad62a12fa16b5836.jpg)
+![Console tab showing the component count](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-3.png)
 
 **Response** displays the script result. For a design with at least one
-component, the `violations` field contains `Test violation: first component`.
+component, the `violations` entry contains `Test violation: first component`.
+
+![Response tab showing the test violation](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-4.png)
 
 If the component count is zero, the script returns an empty result. If the
 schematic model is unavailable, the script raises an error.
