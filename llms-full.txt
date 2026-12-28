@@ -56,7 +56,7 @@ Select **Save**, then **Test Run**. In **Script Run Parameters**, enter the
 project ID (GUID) in the **Value** column next to **ProjectId**. Use a workspace
 project with at least one schematic component. Select **Run**.
 
-![Test Run project prompt](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-2-9f4204ede298f6ed43065fd69012ce27.jpg)
+![Script Run Parameters dialog with a project ID entered](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-2-13f6034f65522d9dcb8397493bcd8d09.png)
 
 ### Verify the result
 
