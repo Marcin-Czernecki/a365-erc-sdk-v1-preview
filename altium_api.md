@@ -1,7 +1,7 @@
 # Design Model
 
 Use `load_design_data` to load a design, then follow the links between its
-components, pins and nets. To report violations, see [Report violations](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/checks.md).
+components, pins and nets. To report violations, see [Custom Validation](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/checks.md).
 
 ## Load design data
 

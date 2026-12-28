@@ -1,4 +1,4 @@
-# Report violations
+# Custom Validation
 
 Use `ValidationResult` to report the problems your check finds. Create one result
 per run, add a violation for each problem, and return the result from `onExecute`.
@@ -23,7 +23,7 @@ def onExecute(context, input_parameters):
 If the check finds no problems, return the empty result. If the check can't run,
 raise an error. Otherwise, it looks as if the design passed.
 
-## Add a violation
+## Report a violation
 
 Call `add_violation()` with a message and the object that has the problem:
 
