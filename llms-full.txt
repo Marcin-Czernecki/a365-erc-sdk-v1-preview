@@ -221,7 +221,7 @@ For `TARGET = "U1"`, the possible outcomes are:
 
 ## Next steps
 
-* [Design Model](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md) explains how to select a variant, follow electrical connections and handle unavailable data.
+* [Design Model](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md) explains how to select a variant, follow electrical connections and handle missing data.
 * [Custom Validation](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/checks.md) describes which objects a check can report and how the runner groups violations.
 * [SDK reference](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference.md) lists the functions, models and fields in `altium_api.v1`, including their types and examples.
 
@@ -231,67 +231,72 @@ For `TARGET = "U1"`, the possible outcomes are:
 
 # Design Model
 
-Use `altium_api.v1` to load a design and follow its electrical connections.
-For reporting rule violations, see [Custom Validation](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/checks.md). Model
-classes can be imported from the same namespace or accessed through `models`:
-
-```python
-from altium_api.v1 import DesignData, models
-
-assert DesignData is models.DesignData
-```
+Use `load_design_data` to load a design, then follow the links between its
+components, pins and nets. To report violations, see [Custom Validation](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/checks.md).
 
 ## Load design data
 
-`load_design_data(context, input_parameters)` returns a `DesignData` snapshot.
-Pass `design_id` (a GUID or workspace GRID) or `upload_id`. If both are supplied,
-`upload_id` takes precedence. Use `project_revision_id` to select a project revision.
-Each key is also accepted in camelCase and PascalCase, such as `designId` or `UploadId`.
-`project_id` is an alias for `design_id`; a supplied design ID takes precedence.
+### Choose a design
 
-The design ID is a lookup input and is not returned on the snapshot. An upload
-can be loaded without a managed project ID.
-`project.version` is the stored design-data schema version, or `None` when unavailable.
+`load_design_data(context, input_parameters)` returns a [DesignData](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignData.md)
+object. **Test Run** supplies `ProjectId`, so you can pass `input_parameters` unchanged.
 
-Read components and nets from `project.schematic_model`, and project metadata,
-schematics and variants from the root. Omit both `variant_name` and `variant_id`,
-or leave both blank, for the base design. Pass a variant name or ID for a named variant.
-Filtering affects only the schematic model; the variant catalog stays complete.
-Pass selectors as keyword arguments, not as entries in the runner's dictionary:
-`load_design_data(context, input_parameters, variant_name="Production")`.
-The SDK returns available data even while a newer generation is running. When
-there is no snapshot, the loader distinguishes an in-progress generation from no data.
+| Key in `input_parameters` | Use |
+| --- | --- |
+| `project_id` or `design_id` | Load a project by its GUID or full Altium 365 resource ID (GRID). If you supply both, `design_id` is used. |
+| `project_revision_id` | Load a specific project revision. Ignored for uploads. |
+| `upload_id` | Load an uploaded design. Takes precedence over the project keys. |
 
-The [model fields](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference.md) are frozen. Collections are tuples; a required field
-whose type includes `None` can still have a null value. Use `model_dump()` or
-`model_dump_json()` to serialize a model.
+You can also write the keys in camelCase or PascalCase, such as `projectId` or `ProjectId`.
+
+### Choose a variant
+
+The base design is loaded by default. To load a variant, pass either `variant_name`
+or `variant_id` as a keyword argument, not in `input_parameters`:
+
+```python
+project = load_design_data(context, input_parameters, variant_name="Production")
+```
+
+Only `project.schematic_model` changes. `project.variants` still lists every variant.
+
+### If data is not available
+
+The loader raises `RuntimeError` if there is no design data. The message tells you
+whether the data is still being generated. If a newer version is being generated,
+the loader returns the data that is already available.
 
 ## Follow electrical connections
 
-On a loaded project, `pin.net` is the same `DesignSchematicNet` instance as the
-matching entry in `project.schematic_model.nets`. Use `pin.net.name` for its name.
-`pin.component` refers to its owning placement when that placement can be resolved.
-Components and pins always have a `document`. It is the same object
-as the matching entry in `project.schematics` when available. Parent-document lists
-omit unresolved targets. `variation.no_variant_component` is the base placement;
-`variation.component` is the fitted placement, or `None` for a not-fitted part.
-Both carry their own values, even when they have the same component ID and hierarchy path.
-Pin back-references serialize as keys so a snapshot can be saved without cycles.
+Use these properties to move between objects:
 
-Use `component.design_component_id`, `pin.pin_id`, and `net.net_id` for object IDs.
-`component.library_component_id` identifies the library item;
-`component.library_component_revision_id` identifies its specific revision.
-Either can be `None` when unavailable.
+* `pin.net` is the net connected to the pin, or `None` if the SDK can't find it.
+* `pin.component` is the component that owns the pin, or `None` if the SDK can't find it.
+* `component.document` and `pin.document` are the schematic sheets they appear on.
+* `variation.no_variant_component` is the original component. `variation.component` is the fitted one, or `None` if the part is not fitted.
 
-## Understanding pin properties
+The original and fitted components can have the same ID but different values, so
+read each one separately.
+
+Use these properties to identify objects:
+
+| Property | Identifies |
+| --- | --- |
+| `component.design_component_id` | The component in the design |
+| `pin.pin_id` | The pin |
+| `net.net_id` | The net |
+| `component.library_component_id` | The library item, or `None` if unavailable |
+| `component.library_component_revision_id` | The specific revision of the library item, or `None` if unavailable |
+
+## Understand pin properties
 
 Suppose `U2` has two ground pins. Both can have the [name](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#name)
 `GND`, but their numbers might be `3` and `7`. Their full names might be `U2-3`
 and `U2-7`. Use `pin.number` to distinguish them and `pin.net` to check what
 each one actually connects to.
 
-`electrical_type` records the schematic classification. `direction` is a shorter
-label derived from it. Here are some examples, not an exhaustive list:
+`electrical_type` is the type assigned in the schematic. `direction` is a shorter
+label derived from it. For example:
 
 | `pin.electrical_type` | `pin.direction` |
 | --- | --- |
@@ -304,13 +309,13 @@ label derived from it. Here are some examples, not an exhaustive list:
 | `eElectricOpenCollector` | `OC` |
 
 [Functions](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#functions) describe the roles a pin
-can serve. A pin can list multiple functions but have only one electrical type.
-A `Passive` pin does not imply that the component itself is passive.
+can serve. A pin can list several functions but has only one electrical type.
+A component with `Passive` pins is not necessarily passive itself.
 
-## Working with inferred values
+## Use inferred values
 
-The component's vault type (`component.type_`) is assigned by a user. The service
-infers the following properties when it generates design data:
+Altium 365 infers these properties from the design. `component.type_` is
+different: a user assigns it.
 
 | Property | Question it helps answer |
 | --- | --- |
@@ -319,10 +324,10 @@ infers the following properties when it generates design data:
 | [component.is_passive](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#is_passive) | Is this particular part classified as passive? |
 | [net.is_power](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#is_power) | Is this connection part of the power distribution network? |
 
-Read `.value` for the result and `.confidence` for the service's assessment of it.
-`HIGH`, `MEDIUM` and `LOW` describe confidence, not certainty. `UNKNOWN` means
-confidence is unavailable, even if a value was returned. A check that requires
-strong evidence can explicitly select `HIGH`:
+Read `.value` for the result and `.confidence` for how reliable it is: `HIGH`,
+`MEDIUM`, `LOW` or `UNKNOWN`. Even a `HIGH` confidence result can be wrong.
+`UNKNOWN` means confidence is unavailable, even if there is a value. If your check
+needs strong evidence, select only `HIGH`:
 
 ```python
 project = load_design_data(context, input_parameters)
@@ -336,19 +341,21 @@ if project.schematic_model is not None:
 Do not treat every other net as a signal net. A negative result (`False`),
 a missing result (`None`) and a positive result with low confidence are different cases.
 
-The model names are [`DesignStringHeuristic`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignStringHeuristic.md) and
-[`DesignBooleanHeuristic`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignBooleanHeuristic.md);
-`StringHeuristic` and `BooleanHeuristic` are aliases of the same classes.
+For details, see [DesignStringHeuristic](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignStringHeuristic.md) and
+[DesignBooleanHeuristic](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignBooleanHeuristic.md).
 
-## Handling unavailable data
+## Handle missing data
 
-`schematic_model`, `schematics`, `variants` and `configuration` can be `None`.
-When their owner is present, all `parameters`, component `pins`, net `pins` and
-`rules`, schematic `parent_documents`, variant `variations`, and configuration
-`custom_checks` are tuples, empty when there are no entries.
+Models are read-only. If a field's type includes `None`, check for `None` before
+using it. On `project`, this applies to `schematic_model`, `schematics`,
+`variants`, `configuration` and `version`.
 
-For optional collections such as [diff_pair_classes](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#diff_pair_classes),
-distinguish unavailable data from an empty list of memberships when it matters to your check:
+Most collections, such as `parameters` and `pins`, are never `None`. They are
+empty when there are no entries.
+
+Some collections, such as [diff_pair_classes](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#diff_pair_classes),
+can be `None`. Here, `None` means the data is unavailable, and an empty collection
+means there are no entries:
 
 ```python
 classes = net.diff_pair_classes
@@ -360,7 +367,12 @@ else:
     print(", ".join(classes))
 ```
 
-If both cases should skip the check, iterate over `net.diff_pair_classes or ()`.
+To treat both cases the same way, iterate over `net.diff_pair_classes or ()`.
+
+## Save a design
+
+Use `model_dump()` or `model_dump_json()` to save any model. In the output, a
+pin's links to its component and net contain only their identifiers.
 
 ---
 
@@ -469,7 +481,7 @@ def load_design_data(
 | Name | Type | Description |
 | --- | --- | --- |
 | `context` | `ExecutionContext` | The execution context the runner passes to `onExecute`. |
-| `input_parameters` | `dict` | The input dictionary the runner passes to `onExecute`. It names the design (`design_id`) or upload (`upload_id`), and optionally `project_revision_id`. |
+| `input_parameters` | `dict` | The input dictionary the runner passes to `onExecute`. It names the project (`project_id` or `design_id`) or upload (`upload_id`), and optionally `project_revision_id`. |
 | `variant_name` | `str \| None` | The name of the variant to load. Omit both selectors, or leave them blank, for the base design. |
 | `variant_id` | `str \| None` | The ID of the variant to load. |
 
@@ -909,7 +921,7 @@ This text can be blank or `None`. For electrical checks, use the structured
 Electrical classification assigned to the pin in the schematic, such as `eElectricInput`.
 
 This describes the pin, not whether the owning component is passive. See
-[Understanding pin properties](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md#understanding-pin-properties)
+[Understand pin properties](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md#understand-pin-properties)
 for examples of the corresponding direction labels.
 
 ### component
@@ -1131,7 +1143,7 @@ For example, both `+5V` and `GND` can have a value of `True`. A `False` result
 with `UNKNOWN` confidence is weak evidence for treating the net as a signal net.
 `None` means no classification was returned.
 
-See [Working with inferred values](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md#working-with-inferred-values)
+See [Use inferred values](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md#use-inferred-values)
 for a check that uses both the value and its confidence.
 
 ### net_classes
@@ -1534,7 +1546,7 @@ Also importable as `StringHeuristic`.
 How much confidence the service assigns to the label, not a guarantee that the label is correct.
 
 Known labels are `HIGH`, `MEDIUM`, `LOW` and `UNKNOWN`. Allow for new labels.
-See [Working with inferred values](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md#working-with-inferred-values)
+See [Use inferred values](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md#use-inferred-values)
 for how to use confidence in a check.
 
 ### value
@@ -1574,7 +1586,7 @@ How much confidence the service assigns to the answer, independently of whether 
 
 Known levels are `HIGH`, `MEDIUM`, `LOW` and `UNKNOWN`. An answer of `True`
 or `False` can still have `UNKNOWN` confidence. Allow for new levels.
-See [Working with inferred values](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md#working-with-inferred-values).
+See [Use inferred values](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md#use-inferred-values).
 
 ### value
 

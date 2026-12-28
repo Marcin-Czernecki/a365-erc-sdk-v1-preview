@@ -100,7 +100,7 @@ For example, both `+5V` and `GND` can have a value of `True`. A `False` result
 with `UNKNOWN` confidence is weak evidence for treating the net as a signal net.
 `None` means no classification was returned.
 
-See [Working with inferred values](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md#working-with-inferred-values)
+See [Use inferred values](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md#use-inferred-values)
 for a check that uses both the value and its confidence.
 
 ### net_classes

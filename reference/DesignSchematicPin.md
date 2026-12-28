@@ -73,7 +73,7 @@ This text can be blank or `None`. For electrical checks, use the structured
 Electrical classification assigned to the pin in the schematic, such as `eElectricInput`.
 
 This describes the pin, not whether the owning component is passive. See
-[Understanding pin properties](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md#understanding-pin-properties)
+[Understand pin properties](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md#understand-pin-properties)
 for examples of the corresponding direction labels.
 
 ### component

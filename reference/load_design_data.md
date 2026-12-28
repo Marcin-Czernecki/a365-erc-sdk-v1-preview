@@ -17,7 +17,7 @@ def load_design_data(
 | Name | Type | Description |
 | --- | --- | --- |
 | `context` | `ExecutionContext` | The execution context the runner passes to `onExecute`. |
-| `input_parameters` | `dict` | The input dictionary the runner passes to `onExecute`. It names the design (`design_id`) or upload (`upload_id`), and optionally `project_revision_id`. |
+| `input_parameters` | `dict` | The input dictionary the runner passes to `onExecute`. It names the project (`project_id` or `design_id`) or upload (`upload_id`), and optionally `project_revision_id`. |
 | `variant_name` | `str \| None` | The name of the variant to load. Omit both selectors, or leave them blank, for the base design. |
 | `variant_id` | `str \| None` | The ID of the variant to load. |
 

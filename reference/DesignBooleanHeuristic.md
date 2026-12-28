@@ -21,7 +21,7 @@ How much confidence the service assigns to the answer, independently of whether 
 
 Known levels are `HIGH`, `MEDIUM`, `LOW` and `UNKNOWN`. An answer of `True`
 or `False` can still have `UNKNOWN` confidence. Allow for new levels.
-See [Working with inferred values](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md#working-with-inferred-values).
+See [Use inferred values](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md#use-inferred-values).
 
 ### value
 

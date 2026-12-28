@@ -20,7 +20,7 @@ Also importable as `StringHeuristic`.
 How much confidence the service assigns to the label, not a guarantee that the label is correct.
 
 Known labels are `HIGH`, `MEDIUM`, `LOW` and `UNKNOWN`. Allow for new labels.
-See [Working with inferred values](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md#working-with-inferred-values)
+See [Use inferred values](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md#use-inferred-values)
 for how to use confidence in a check.
 
 ### value
