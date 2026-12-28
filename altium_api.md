@@ -39,7 +39,8 @@ or `variant_id` as a keyword argument, not in `input_parameters`:
 project = load_design_data(context, input_parameters, variant_name="Production")
 ```
 
-Only `project.schematic_model` changes. `project.variants` still lists every variant.
+Use a variant name defined in the project. Only `project.schematic_model` changes.
+`project.variants` still lists every variant.
 
 ### If data is not available
 
@@ -54,10 +55,7 @@ Use these properties to move between objects:
 * `pin.net` is the net connected to the pin, or `None` if the SDK can't find it.
 * `pin.component` is the component that owns the pin, or `None` if the SDK can't find it.
 * `component.document` and `pin.document` are the schematic sheets they appear on.
-* `variation.no_variant_component` is the original component. `variation.component` is the fitted one, or `None` if the part is not fitted.
-
-The original and fitted components can have the same ID but different values, so
-read each one separately.
+* `variation.no_variant_component` is the original component. [`variation.component`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariation.md#component) is the fitted one, or `None` if the component is not fitted.
 
 Use these properties to identify objects:
 
@@ -100,10 +98,10 @@ different: a user assigns it.
 
 | Property | Question it helps answer |
 | --- | --- |
-| [component.category](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#category) | What kind of part is this, for example an LED? |
-| [component.group](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#group) | Which broader family does it belong to, for example diodes? |
-| [component.is_passive](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#is_passive) | Is this particular part classified as passive? |
-| [net.is_power](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#is_power) | Is this connection part of the power distribution network? |
+| [component.category](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#category) | What kind of component is this, such as an LED? |
+| [component.group](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#group) | Which broader family does it belong to, such as diodes? |
+| [component.is_passive](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#is_passive) | Is this component classified as passive? |
+| [net.is_power](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#is_power) | Is this net part of the power distribution network? |
 
 Read `.value` for the result and `.confidence` for how reliable it is: `HIGH`,
 `MEDIUM`, `LOW` or `UNKNOWN`. Even a `HIGH` confidence result can be wrong.
@@ -153,4 +151,4 @@ To treat both cases the same way, iterate over `net.diff_pair_classes or ()`.
 ## Save a design
 
 Use `model_dump()` or `model_dump_json()` to save any model. In the output, a
-pin's links to its component and net contain only their identifiers.
+pin's links to its component and net contain only their IDs.

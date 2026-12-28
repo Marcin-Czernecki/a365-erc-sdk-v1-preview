@@ -1,4 +1,4 @@
-# Getting started with custom ERC checks
+# Getting started with custom electrical rule checks
 
 Custom electrical rule checks (ERC) use Python scripts to validate Altium 365
 project data and report violations against specific design objects.
@@ -16,11 +16,14 @@ calls it once per run. `context` provides access to Altium 365, and
 
 ## Create and test a check
 
-1. In your Altium 365 workspace, open **Admin > Customization > Electrical Rule Checks**.
-2. Select **Add Check** and name the check **Required Voltage parameter**.
-3. In the **Implementation** column for the new check, select **Select implementation > Script**.
+1. In your Altium 365 workspace, open **Admin > Extension Points > Project** and select the **Validation** tab.
 
-![Electrical Rule Checks list with the Implementation menu open](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-1-d0209661ffc43610a04bd6932389bf14.png)
+   ![Validation tab with the Electrical Rule Checks list](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-1-26f61801d5558ff5a17bac43033f5874.png)
+
+2. Select **Add**. A new check named **Default Name** appears in the list. Rename it **Required Voltage parameter**.
+3. In the **Check** column for the new check, select **Assign > Create Script**. This guide does not cover **Create Text Rule**.
+
+   ![Assign menu with the Create Script and Create Text Rule options](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-2-b591a5fde9fed46753d8781651392cd8.png)
 
 :::note
 The editor opens with a default script. It always reports a violation on the
@@ -50,11 +53,11 @@ def onExecute(context, input_parameters):
     return result
 ```
 
-Select **Save**, then **Test Run**. In **Script Run Parameters**, enter the
-project ID (GUID) in the **Value** column next to **ProjectId**. Use a workspace
-project with at least one schematic component. Select **Run**.
+Select **Save**, then **Test Run**. In **Script Run Parameters**, open the
+**Value** list next to **ProjectId** and select a project with at least one
+schematic component. Select **Run**.
 
-![Script Run Parameters dialog with a project ID entered](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-2-13f6034f65522d9dcb8397493bcd8d09.png)
+![Script Run Parameters dialog with the project list open](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-3-ced11ba6c45a297dafa9e99d0cd42a90.png)
 
 ### Verify the result
 
@@ -62,12 +65,12 @@ project with at least one schematic component. Select **Run**.
 the loader. In this example, `Components: 3` means that the base design
 contains three components.
 
-![Console tab showing the component count](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-3.png)
+![Console tab showing the component count](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-4.png)
 
 **Response** displays the script result. For a design with at least one
 component, the `violations` entry contains `Test violation: first component`.
 
-![Response tab showing the test violation](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-4.png)
+![Response tab showing the test violation](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-5.png)
 
 If the component count is zero, the script returns an empty result. If the
 schematic model is unavailable, the script raises an error.
@@ -85,14 +88,14 @@ For electrical checks, use `project.schematic_model` to access components,
 pins and nets.
 
 The script in [Test violation reporting](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/index.md#test-violation-reporting) assigns
-`project.schematic_model` to `model`. To try one of the next three
+`project.schematic_model` to `model`. To try one of the next two
 examples, insert it in that script just above `result = ValidationResult()`, at
 the same indentation level.
 
 ### Components, pins and nets
 
-Start with `model.components` for a check that applies to each component. Follow
-`component.pins` and `pin.net` to identify the connections on each pin.
+Start with `model.components` for a check that applies to each component. Use
+`component.pins` and `pin.net` to find the net each pin connects to.
 
 ```python
 for component in model.components:
@@ -117,40 +120,13 @@ for component in model.components:
             print(parameter.name, parameter.value)
 ```
 
-`Voltage` and `Voltage Rating` are distinct names. A parameter can also exist
-without a value.
+Names must match in full: `Voltage` does not match `Voltage Rating`. A parameter
+can also exist without a value.
 
-### Inferred classifications
+### Variants and inferred values
 
-`component.category` identifies a type of part, such as `LED`. `component.group`
-identifies the broader family, such as `Diode`. Use `component.is_passive` to
-check whether a component is classified as passive and `net.is_power` to
-identify power connections.
-
-Each classification provides a `value` and a `confidence` level. This example
-lists only nets classified as power connections with `HIGH` confidence:
-
-```python
-for net in model.nets:
-    power = net.is_power
-    if power.value is True and power.confidence == "HIGH":
-        print(net.name)
-```
-
-Nets omitted from this list are not necessarily signal nets. The classification
-may be unavailable or the confidence may be lower than `HIGH`.
-
-### Check a specific variant
-
-By default, `project.schematic_model` contains the base design. To check a
-specific assembly variant, pass its name as a keyword argument:
-
-```python
-project = load_design_data(context, input_parameters, variant_name="Production")
-```
-
-Use a variant name defined in the project. The selection affects the schematic
-model, not the list of variants in `project.variants`.
+* `load_design_data` loads the base design unless you [choose a variant](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md#choose-a-variant).
+* Altium 365 infers some properties. `component.is_passive` tells you whether a component is passive. `net.is_power` tells you whether a net carries power. Each has a `value` and a `confidence` level. Check both, as shown in [Use inferred values](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md#use-inferred-values).
 
 ## Write your own check
 
@@ -198,7 +174,7 @@ def onExecute(context, input_parameters):
     return result
 ```
 
-Save the script and select **Test Run** again. Use the same project ID.
+Save the script and select **Test Run** again. Select the same project.
 
 ### Interpret the result
 
@@ -207,15 +183,15 @@ For `TARGET = "U1"`, the possible outcomes are:
 
 * **No match:** `Components checked for U1: 0` means the rule did not evaluate any component. Verify the designator in `TARGET`.
 * **Violation:** `U1 requires a Voltage parameter` means the parameter is missing, has no value or contains only whitespace.
-* **Pass:** A positive component count and `"[]"` in `violations` indicate that every matching component has a nonblank value.
+* **Pass:** A positive component count and `"[]"` in `violations` indicate that every matching component has a value that is not blank.
 
 ## Best practices
 
 * Keep `onExecute` focused on loading data and returning the result. Put each rule in a separate function so it can be tested independently.
-* Distinguish missing data from a passing check. If a rule requires a schematic model, report an error when the model is unavailable.
+* Don't let missing data look like a pass. If a rule requires a schematic model, report an error when the model is unavailable.
 * Check inferred values explicitly. `False` means no. `None` means the result is unavailable. Choose a confidence level appropriate for the rule.
-* Use `print()` for diagnostic output in **Console**. Use `add_violation()` for findings that belong in **Response**.
-* Attach each finding to the most specific object available. For example, report a pin connection issue against the pin rather than the entire component.
+* Use `print()` for diagnostic output in **Console**. Use `add_violation()` for violations that belong in **Response**.
+* Report each violation on the most specific object available. If the issue is with one pin, report the pin, not the entire component.
 
 ## Next steps
 

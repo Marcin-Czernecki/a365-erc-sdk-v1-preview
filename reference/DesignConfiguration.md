@@ -15,5 +15,5 @@ The custom checks configured for a design.
 Custom electrical checks configured for the design and their reporting levels.
 
 Use each entry's [error_report_level](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignCustomCheckConfigurationItem.md#error_report_level)
-to see how a finding would be reported. An empty tuple means no entries are
+to see how a violation would be reported. An empty tuple means no entries are
 listed; it does not mean the design passed validation.

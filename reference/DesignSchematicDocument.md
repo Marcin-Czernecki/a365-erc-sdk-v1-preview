@@ -4,9 +4,9 @@ A schematic sheet in the project.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`document_id`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicDocument.md#document_id) | `str` | Identifier used to match a schematic sheet to its references in the design. |
+| [`document_id`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicDocument.md#document_id) | `str` | ID of the schematic sheet. |
 | [`file_name`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicDocument.md#file_name) | `str` | Schematic file name, such as `Power.SchDoc`, suitable for display in a report. |
-| [`parent_documents`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicDocument.md#parent_documents) | `tuple[`[`DesignSchematicDocument`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicDocument.md)`, ...]` | Sheets that reference this sheet in the logical hierarchy, in source order. |
+| [`parent_documents`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicDocument.md#parent_documents) | `tuple[`[`DesignSchematicDocument`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicDocument.md)`, ...]` | The sheets that reference this sheet. |
 
 ## Fields
 
@@ -14,9 +14,9 @@ A schematic sheet in the project.
 
 **Type:** `str`
 
-Identifier used to match a schematic sheet to its references in the design.
+ID of the schematic sheet.
 
-For example, compare `pin.document.document_id` with a sheet's ID to find pins
+Compare `pin.document.document_id` with a sheet's ID to find pins
 on that sheet without relying on the file name.
 
 ### file_name
@@ -32,8 +32,8 @@ component's [hierarchy_path](https://marcin-czernecki.github.io/a365-erc-sdk-v1-
 
 **Type:** `tuple[`[`DesignSchematicDocument`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicDocument.md)`, ...]`
 
-Sheets that reference this sheet in the logical hierarchy, in source order.
+The sheets that reference this sheet.
 
 For example, if `Main.SchDoc` references `Power.SchDoc`, the parent list for
-`Power.SchDoc` includes `Main.SchDoc`. Unresolved references are omitted, so an
-empty tuple means no parent was resolved, not necessarily that the sheet is a root.
+`Power.SchDoc` includes `Main.SchDoc`. Sheets that the SDK can't find are omitted, so an
+empty tuple does not always mean that the sheet is a root.

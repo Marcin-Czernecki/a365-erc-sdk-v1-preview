@@ -15,7 +15,7 @@ A design rule attached to a net, such as `Clearance`.
 
 Named settings that describe how the rule is configured.
 
-For example, a clearance rule might have an attribute named `gap` with the
+A clearance rule might have an attribute named `gap` with the
 value `6mil`. An empty tuple means no settings were supplied.
 
 ### name

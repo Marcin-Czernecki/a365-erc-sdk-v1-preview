@@ -24,7 +24,7 @@ Import everything on this page from `altium_api.v1`. The models are also availab
 | [`DesignNetRule`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignNetRule.md) | A design rule attached to a net, such as `Clearance`. |
 | [`DesignNetRuleAttribute`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignNetRuleAttribute.md) | One setting of a net rule, such as `gap` = `6mil`. |
 | [`DesignVariant`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariant.md) | An assembly variant of the project, such as `Prototype` or `Production`. |
-| [`DesignVariation`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariation.md) | One difference between a variant and the base design, such as a part that is not fitted. |
+| [`DesignVariation`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariation.md) | One difference between a variant and the base design, such as a component that is not fitted. |
 | [`DesignSchematicDocument`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicDocument.md) | A schematic sheet in the project. |
 | [`DesignConfiguration`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignConfiguration.md) | The custom checks configured for a design. |
 | [`DesignCustomCheckConfigurationItem`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignCustomCheckConfigurationItem.md) | A custom check and how its violations are reported. |

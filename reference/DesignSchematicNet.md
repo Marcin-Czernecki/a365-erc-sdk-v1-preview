@@ -8,14 +8,14 @@ Use `pins` to see what the net connects and `rules` to see its design rules.
 | --- | --- | --- |
 | [`net_id`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#net_id) | `str` | ID of the net. |
 | [`name`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#name) | `str \| None` | Net label, such as `GND`, `+5V` or an automatically generated name like `NetR8_1`. |
-| [`pins`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#pins) | `tuple[`[`DesignSchematicPin`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md)`, ...]` | Pins connected through this net, including pins on different components. |
-| [`parameters`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#parameters) | `tuple[`[`DesignSchematicNetParameter`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNetParameter.md)`, ...]` | Named properties assigned to the connection as a whole, such as a target impedance. |
+| [`pins`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#pins) | `tuple[`[`DesignSchematicPin`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md)`, ...]` | Pins connected to this net, including pins on different components. |
+| [`parameters`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#parameters) | `tuple[`[`DesignSchematicNetParameter`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNetParameter.md)`, ...]` | Named properties assigned to the net as a whole, such as a target impedance. |
 | [`rules`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#rules) | `tuple[`[`DesignNetRule`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignNetRule.md)`, ...]` | Design rules attached to the net, with the settings for each rule. |
 | [`diff_pair`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#diff_pair) | [`DesignDifferentialPair`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignDifferentialPair.md)` \| None` | Differential pair containing this net, or `None` if no pair is available. |
 | [`diff_pair_classes`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#diff_pair_classes) | `tuple[str, ...] \| None` | Names of the classes the differential pair belongs to. |
-| [`is_power`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#is_power) | [`DesignBooleanHeuristic`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignBooleanHeuristic.md) | Inferred membership in the power distribution network, including supply rails and ground. |
+| [`is_power`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#is_power) | [`DesignBooleanHeuristic`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignBooleanHeuristic.md) | Whether Altium 365 classified the net as power. |
 | [`net_classes`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#net_classes) | `tuple[str, ...] \| None` | Names of the classes this net belongs to, such as `POWER` or `DATA[0..7]`. |
-| [`scope`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#scope) | `str \| None` | Where the connection applies within the schematic hierarchy. |
+| [`scope`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#scope) | `str \| None` | Where the net applies within the schematic hierarchy. |
 
 ## Fields
 
@@ -40,16 +40,16 @@ A name can be `None`. To see how Altium 365 classified the net, use
 
 **Type:** `tuple[`[`DesignSchematicPin`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md)`, ...]`
 
-Pins connected through this net, including pins on different components.
+Pins connected to this net, including pins on different components.
 
-Use `len(net.pins)` to count connections, not distinct components. Several
+Use `len(net.pins)` to count pins, not components. Several
 pins on one component can connect to the same net.
 
 ### parameters
 
 **Type:** `tuple[`[`DesignSchematicNetParameter`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNetParameter.md)`, ...]`
 
-Named properties assigned to the connection as a whole, such as a target impedance.
+Named properties assigned to the net as a whole, such as a target impedance.
 
 These are separate from the parameters on each connected pin and from
 the attributes of [rules](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#rules).
@@ -60,7 +60,7 @@ the attributes of [rules](https://marcin-czernecki.github.io/a365-erc-sdk-v1-pre
 
 Design rules attached to the net, with the settings for each rule.
 
-For example, a clearance rule can carry a gap setting. Inspect
+A clearance rule can carry a gap setting. Inspect
 [attributes](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignNetRule.md#attributes) for the configured values, not for
 violations found by a check.
 
@@ -92,9 +92,9 @@ lists no classes; `None` means class information is unavailable.
 
 **Type:** [`DesignBooleanHeuristic`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignBooleanHeuristic.md)
 
-Inferred membership in the power distribution network, including supply rails and ground.
+Whether Altium 365 classified the net as power. Supply rails and ground both count.
 
-For example, both `+5V` and `GND` can have a value of `True`. A `False` result
+Both `+5V` and `GND` can have a value of `True`. A `False` result
 with `UNKNOWN` confidence is weak evidence for treating the net as a signal net.
 `None` means no classification was returned.
 
@@ -119,7 +119,7 @@ if "POWER" in (net.net_classes or ()):
 
 **Type:** `str | None`
 
-Where the connection applies within the schematic hierarchy.
+Where the net applies within the schematic hierarchy.
 
 | Example | Meaning |
 | --- | --- |

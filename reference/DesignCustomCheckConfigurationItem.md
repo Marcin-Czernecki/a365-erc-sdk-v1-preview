@@ -4,7 +4,7 @@ A custom check and how its violations are reported.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`custom_check_id`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignCustomCheckConfigurationItem.md#custom_check_id) | `str` | Identifier for matching a configuration entry to a specific custom check. |
+| [`custom_check_id`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignCustomCheckConfigurationItem.md#custom_check_id) | `str` | ID of the custom check. |
 | [`error_report_level`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignCustomCheckConfigurationItem.md#error_report_level) | `str` | Controls whether a violation is reported and which severity it receives. |
 | [`name`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignCustomCheckConfigurationItem.md#name) | `str` | Display label chosen for the check, such as `Missing voltage rating`. |
 
@@ -14,7 +14,7 @@ A custom check and how its violations are reported.
 
 **Type:** `str`
 
-Identifier for matching a configuration entry to a specific custom check.
+ID of the custom check.
 
 Use the ID for comparisons and [name](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignCustomCheckConfigurationItem.md#name) for display.
 

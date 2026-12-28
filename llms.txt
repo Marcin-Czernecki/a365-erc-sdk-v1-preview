@@ -4,7 +4,7 @@
 
 ## Guides
 
-- [Getting started with custom ERC checks](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/index.md): Create a custom electrical rule check in Altium 365 and test it on a project.
+- [Getting started with custom electrical rule checks](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/index.md): Create a custom electrical rule check in Altium 365 and test it on a project.
 - [Design Model](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md): Load a design with altium_api.v1 and follow its components, pins, nets, variants and documents.
 - [Custom Validation](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/checks.md): Report rule violations against components, nets, pins and variants with ValidationResult.
 
@@ -24,7 +24,7 @@
 - [DesignNetRule](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignNetRule.md): A design rule attached to a net, such as `Clearance`.
 - [DesignNetRuleAttribute](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignNetRuleAttribute.md): One setting of a net rule, such as `gap` = `6mil`.
 - [DesignVariant](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariant.md): An assembly variant of the project, such as `Prototype` or `Production`.
-- [DesignVariation](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariation.md): One difference between a variant and the base design, such as a part that is not fitted.
+- [DesignVariation](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariation.md): One difference between a variant and the base design, such as a component that is not fitted.
 - [DesignSchematicDocument](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicDocument.md): A schematic sheet in the project.
 - [DesignConfiguration](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignConfiguration.md): The custom checks configured for a design.
 - [DesignCustomCheckConfigurationItem](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignCustomCheckConfigurationItem.md): A custom check and how its violations are reported.

@@ -1,10 +1,10 @@
 # DesignVariation
 
-One difference between a variant and the base design, such as a part that is not fitted.
+One difference between a variant and the base design, such as a component that is not fitted.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`component`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariation.md#component) | [`DesignComponent`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md)` \| None` | Part fitted in this assembly, including any substitute, or `None` for an omitted part. |
+| [`component`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariation.md#component) | [`DesignComponent`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md)` \| None` | Component fitted in this assembly, including any substitute, or `None` if it is omitted. |
 | [`kind`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariation.md#kind) | `str` | How the variant changes the component compared with the base design. |
 | [`no_variant_component`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariation.md#no_variant_component) | [`DesignComponent`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md) | Original component before the variant is applied. |
 
@@ -14,7 +14,7 @@ One difference between a variant and the base design, such as a part that is not
 
 **Type:** [`DesignComponent`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md)` | None`
 
-Part fitted in this assembly, including any substitute, or `None` for an omitted part.
+Component fitted in this assembly, including any substitute, or `None` if it is omitted.
 
 The fitted and base objects can have the same ID and hierarchy path but
 different values. Read each object's properties separately.
@@ -39,10 +39,10 @@ How the variant changes the component compared with the base design.
 | --- | --- |
 | `NONE` | No variation is applied. |
 | `NOT_FITTED` | The assembly omits the component. |
-| `ALTERNATE` | A different part replaces the original. |
+| `ALTERNATE` | A different component replaces the original. |
 
-`"NONE"` is a string, not Python's `None`. Allow for new values rather than
-treating every unrecognized value as an alternate part.
+`"NONE"` is a string, not Python's `None`. Allow for new values. Do not treat
+an unrecognized value as `ALTERNATE`.
 
 ### no_variant_component
 
@@ -50,5 +50,5 @@ treating every unrecognized value as an alternate part.
 
 Original component before the variant is applied.
 
-Use this object's designator to identify an omitted part, even when
+Use this object's designator to identify an omitted component, even when
 [component](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariation.md#component) is `None`.
