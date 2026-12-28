@@ -1,14 +1,12 @@
 # DesignBooleanHeuristic
 
-A value inferred from schematic data, together with the confidence in that inference.
-
-A Boolean inferred by the service, such as whether a net carries power.
+A yes-or-no answer that Altium 365 inferred, such as whether a net carries power, and its confidence.
 
 Also importable as `BooleanHeuristic`.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`confidence`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignBooleanHeuristic.md#confidence) | `str` | How much confidence the service assigns to the answer, independently of whether it is positive or negative. |
+| [`confidence`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignBooleanHeuristic.md#confidence) | `str` | How confident Altium 365 is in the answer, whether it is `True` or `False`. |
 | [`value`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignBooleanHeuristic.md#value) | `bool \| None` | The inferred answer to a yes-or-no question, or `None` if no answer is available. |
 
 ## Fields
@@ -17,7 +15,7 @@ Also importable as `BooleanHeuristic`.
 
 **Type:** `str`
 
-How much confidence the service assigns to the answer, independently of whether it is positive or negative.
+How confident Altium 365 is in the answer, whether it is `True` or `False`.
 
 Known levels are `HIGH`, `MEDIUM`, `LOW` and `UNKNOWN`. An answer of `True`
 or `False` can still have `UNKNOWN` confidence. Allow for new levels.

@@ -1,6 +1,6 @@
 # DesignSchematicDocument
 
-Represents a schematic document in the design.
+A schematic sheet in the project.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -25,7 +25,7 @@ on that sheet without relying on the file name.
 
 Schematic file name, such as `Power.SchDoc`, suitable for display in a report.
 
-To distinguish placements on repeated instances of a sheet, also inspect the
+To distinguish components on repeated instances of a sheet, also inspect the
 component's [hierarchy_path](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#hierarchy_path).
 
 ### parent_documents

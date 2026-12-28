@@ -91,8 +91,8 @@ the same indentation level.
 
 ### Components, pins and nets
 
-Start with `model.components` for a check that applies to each placement.
-Follow `component.pins` and `pin.net` to identify the connections on each pin.
+Start with `model.components` for a check that applies to each component. Follow
+`component.pins` and `pin.net` to identify the connections on each pin.
 
 ```python
 for component in model.components:
@@ -220,5 +220,5 @@ For `TARGET = "U1"`, the possible outcomes are:
 ## Next steps
 
 * [Design Model](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md) explains how to select a variant, follow electrical connections and handle missing data.
-* [Custom Validation](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/checks.md) describes which objects a check can report and how the runner groups violations.
+* [Custom Validation](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/checks.md) describes which objects a check can report and how violations are grouped.
 * [SDK reference](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference.md) lists the functions, models and fields in `altium_api.v1`, including their types and examples.

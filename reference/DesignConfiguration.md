@@ -1,6 +1,6 @@
 # DesignConfiguration
 
-Represents the configuration settings for a design.
+The custom checks configured for a design.
 
 | Field | Type | Description |
 | --- | --- | --- |

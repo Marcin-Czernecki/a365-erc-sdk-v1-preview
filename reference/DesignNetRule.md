@@ -1,6 +1,6 @@
 # DesignNetRule
 
-Represents a rule associated with a net.
+A design rule attached to a net, such as `Clearance`.
 
 | Field | Type | Description |
 | --- | --- | --- |

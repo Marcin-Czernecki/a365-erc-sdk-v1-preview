@@ -1,6 +1,6 @@
 # DesignDifferentialPair
 
-Represents a differential pair and its associated positive and negative nets.
+The positive and negative nets that carry a differential signal.
 
 | Field | Type | Description |
 | --- | --- | --- |

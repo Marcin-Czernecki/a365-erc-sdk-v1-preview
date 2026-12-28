@@ -1,6 +1,6 @@
 # DesignNetRuleAttribute
 
-Represents an attribute associated with a rule.
+One setting of a net rule, such as `gap` = `6mil`.
 
 | Field | Type | Description |
 | --- | --- | --- |

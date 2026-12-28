@@ -1,18 +1,18 @@
 # DesignSchematicNet
 
-Represents a net (electrical connection) in the design.
+An electrical connection between pins.
 
-Use `pins` to inspect electrical connections and `rules` for attached design rules.
+Use `pins` to see what the net connects and `rules` to see its design rules.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`net_id`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#net_id) | `str` | Identifier assigned to the base-design net for this generation of design data. |
+| [`net_id`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#net_id) | `str` | ID of the net. |
 | [`name`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#name) | `str \| None` | Net label, such as `GND`, `+5V` or an automatically generated name like `NetR8_1`. |
 | [`pins`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#pins) | `tuple[`[`DesignSchematicPin`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md)`, ...]` | Pins connected through this net, including pins on different components. |
 | [`parameters`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#parameters) | `tuple[`[`DesignSchematicNetParameter`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNetParameter.md)`, ...]` | Named properties assigned to the connection as a whole, such as a target impedance. |
 | [`rules`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#rules) | `tuple[`[`DesignNetRule`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignNetRule.md)`, ...]` | Design rules attached to the net, with the settings for each rule. |
 | [`diff_pair`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#diff_pair) | [`DesignDifferentialPair`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignDifferentialPair.md)` \| None` | Differential pair containing this net, or `None` if no pair is available. |
-| [`diff_pair_classes`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#diff_pair_classes) | `tuple[str, ...] \| None` | Class names the semantic library resolved for the differential pair. |
+| [`diff_pair_classes`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#diff_pair_classes) | `tuple[str, ...] \| None` | Names of the classes the differential pair belongs to. |
 | [`is_power`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#is_power) | [`DesignBooleanHeuristic`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignBooleanHeuristic.md) | Inferred membership in the power distribution network, including supply rails and ground. |
 | [`net_classes`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#net_classes) | `tuple[str, ...] \| None` | Names of the classes this net belongs to, such as `POWER` or `DATA[0..7]`. |
 | [`scope`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#scope) | `str \| None` | Where the connection applies within the schematic hierarchy. |
@@ -23,10 +23,9 @@ Use `pins` to inspect electrical connections and `rules` for attached design rul
 
 **Type:** `str`
 
-Identifier assigned to the base-design net for this generation of design data.
+ID of the net. It can change when the design data is regenerated.
 
-Use it to compare references within a snapshot. Do not assume it stays the same
-after the design data is regenerated.
+Use it to compare nets in the same loaded design.
 
 ### name
 
@@ -34,7 +33,7 @@ after the design data is regenerated.
 
 Net label, such as `GND`, `+5V` or an automatically generated name like `NetR8_1`.
 
-A name can be `None`. To inspect how the service classified the net, use
+A name can be `None`. To see how Altium 365 classified the net, use
 [is_power](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#is_power) instead of relying on a naming convention.
 
 ### pins
@@ -71,8 +70,7 @@ violations found by a check.
 
 Differential pair containing this net, or `None` if no pair is available.
 
-The result is an object, not a Boolean. Either side can be unresolved, so
-check both references before comparing the nets.
+Either net in the pair can be `None`, so check both before comparing them.
 
 ```python
 pair = net.diff_pair
@@ -85,7 +83,7 @@ if pair is not None:
 
 **Type:** `tuple[str, ...] | None`
 
-Class names the semantic library resolved for the differential pair.
+Names of the classes the differential pair belongs to.
 
 Use [diff_pair](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#diff_pair) to find the two nets themselves. An empty tuple
 lists no classes; `None` means class information is unavailable.
@@ -109,8 +107,8 @@ for a check that uses both the value and its confidence.
 
 Names of the classes this net belongs to, such as `POWER` or `DATA[0..7]`.
 
-Class membership is separate from [is_power](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#is_power). To check a naming
-convention for one class, test membership rather than comparing the entire tuple.
+Class membership is separate from [is_power](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#is_power). To check whether a net
+belongs to a class, use `in`.
 
 ```python
 if "POWER" in (net.net_classes or ()):

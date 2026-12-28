@@ -1,6 +1,6 @@
 # DesignSchematicPin
 
-Represents a pin on a component or part.
+A pin of a component, with its electrical type and the net it connects to.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -10,15 +10,15 @@ Represents a pin on a component or part.
 | [`full_name`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#full_name) | `str \| None` | Qualified pin label that typically combines the component designator and pin number. |
 | [`description`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#description) | `str \| None` | Additional text explaining the pin's purpose, such as `Active-low reset input`. |
 | [`electrical_type`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#electrical_type) | `str \| None` | Electrical classification assigned to the pin in the schematic, such as `eElectricInput`. |
-| [`component`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#component) | [`DesignComponent`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md)` \| None` | Placement that owns this pin, or `None` if the SDK cannot resolve the owner. |
+| [`component`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#component) | [`DesignComponent`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md)` \| None` | Component that owns this pin, or `None` if the SDK can't find it. |
 | [`net`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#net) | [`DesignSchematicNet`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md)` \| None` | Electrical connection shared with other pins, or `None` if no net can be resolved. |
 | [`parameters`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#parameters) | `tuple[`[`DesignPinParameter`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignPinParameter.md)`, ...]` | Named properties attached to this pin rather than to the component as a whole. |
-| [`designator`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#designator) | `str \| None` | The owning component's physical reference, falling back to its logical reference. |
+| [`designator`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#designator) | `str \| None` | Designator of the component that owns the pin, such as `U2`. |
 | [`direction`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#direction) | `str \| None` | Short label derived from the pin's electrical type, such as `In`, `Out` or `BiDir`. |
 | [`document`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#document) | [`DesignSchematicDocument`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicDocument.md) | Schematic sheet on which the pin appears. |
 | [`functions`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#functions) | `tuple[str, ...] \| None` | Named functions defined for this pin, which can have more than one role. |
 | [`is_no_connect`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#is_no_connect) | `bool \| None` | Indicates whether the designer explicitly marked the pin as intentionally unconnected. |
-| [`propagation_delay`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#propagation_delay) | `float \| None` | Signal delay recorded for this pin, not the total delay along a connected net. |
+| [`propagation_delay`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#propagation_delay) | `float \| None` | Signal delay of this pin in seconds, not the total delay along the connected net. |
 
 ## Fields
 
@@ -80,7 +80,7 @@ for examples of the corresponding direction labels.
 
 **Type:** [`DesignComponent`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md)` | None`
 
-Placement that owns this pin, or `None` if the SDK cannot resolve the owner.
+Component that owns this pin, or `None` if the SDK can't find it.
 
 When iterating over `net.pins`, follow `pin.component` to inspect the connected
 component's category or parameters.
@@ -108,9 +108,9 @@ tuple means there are no pin parameters to inspect.
 
 **Type:** `str | None`
 
-The owning component's physical reference, falling back to its logical reference.
+Designator of the component that owns the pin, such as `U2`.
 
-For a pin labeled `U2-3`, the designator is typically `U2`, not `3`.
+For a pin labeled `U2-3`, the designator is typically `U2`, not `3`. This is the physical designator if there is one, and the logical designator otherwise.
 
 ### direction
 
@@ -153,7 +153,12 @@ the source did not supply this information. Check [net](https://marcin-czernecki
 
 **Type:** `float | None`
 
-Signal delay recorded for this pin, not the total delay along a connected net.
+Signal delay of this pin in seconds, not the total delay along the connected net.
 
-Check `pin.propagation_delay is not None` before using it in a calculation.
-A numeric value of `0` passes this check; a missing value does not.
+For example, a delay of 25 ps is `2.5e-11`. If no delay is set in the schematic, the
+value is usually `0`. It can also be `None`, so check it before using it in a calculation:
+
+```python
+if pin.propagation_delay is not None:
+    print(f"{pin.propagation_delay * 1e12:.1f} ps")
+```

@@ -93,8 +93,8 @@ the same indentation level.
 
 ### Components, pins and nets
 
-Start with `model.components` for a check that applies to each placement.
-Follow `component.pins` and `pin.net` to identify the connections on each pin.
+Start with `model.components` for a check that applies to each component. Follow
+`component.pins` and `pin.net` to identify the connections on each pin.
 
 ```python
 for component in model.components:
@@ -222,7 +222,7 @@ For `TARGET = "U1"`, the possible outcomes are:
 ## Next steps
 
 * [Design Model](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md) explains how to select a variant, follow electrical connections and handle missing data.
-* [Custom Validation](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/checks.md) describes which objects a check can report and how the runner groups violations.
+* [Custom Validation](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/checks.md) describes which objects a check can report and how violations are grouped.
 * [SDK reference](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference.md) lists the functions, models and fields in `altium_api.v1`, including their types and examples.
 
 ---
@@ -445,42 +445,42 @@ For method details, see [ValidationResult](https://marcin-czernecki.github.io/a3
 
 # Reference
 
-Everything below is importable from `altium_api.v1`. Model classes are also available through `altium_api.v1.models`. Model instances are frozen, and their collections are tuples.
+Import everything on this page from `altium_api.v1`. The models are also available from `altium_api.v1.models`. Models are read-only.
 
 ## Functions
 
 | Name | Description |
 | --- | --- |
-| [`load_design_data`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/load_design_data.md) | Loads the design or upload named in the runner inputs and returns its design data snapshot. |
+| [`load_design_data`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/load_design_data.md) | Loads a design and returns its data. |
 
 ## Models
 
 | Name | Description |
 | --- | --- |
-| [`DesignData`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignData.md) | Represents the design data extracted from a design project. |
-| [`DesignSchematicModel`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicModel.md) | The schematic portion of the design, containing components and nets for the requested variant selection. |
-| [`DesignComponent`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md) | Represents a component in the design. |
-| [`DesignComponentParameter`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponentParameter.md) | Represents a parameter associated with a component. |
-| [`DesignSchematicPin`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md) | Represents a pin on a component or part. |
-| [`DesignPinParameter`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignPinParameter.md) | Represents a parameter associated with a pin. |
-| [`DesignSchematicNet`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md) | Represents a net (electrical connection) in the design. |
-| [`DesignSchematicNetParameter`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNetParameter.md) | Represents a parameter associated with a net. |
-| [`DesignDifferentialPair`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignDifferentialPair.md) | Represents a differential pair and its associated positive and negative nets. |
-| [`DesignNetRule`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignNetRule.md) | Represents a rule associated with a net. |
-| [`DesignNetRuleAttribute`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignNetRuleAttribute.md) | Represents an attribute associated with a rule. |
-| [`DesignVariant`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariant.md) | Represents a project variant in the design. |
-| [`DesignVariation`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariation.md) | Represents a variation applied to a component within a project variant. |
-| [`DesignSchematicDocument`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicDocument.md) | Represents a schematic document in the design. |
-| [`DesignConfiguration`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignConfiguration.md) | Represents the configuration settings for a design. |
-| [`DesignCustomCheckConfigurationItem`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignCustomCheckConfigurationItem.md) | Represents a custom check configuration item in the design. |
-| [`DesignStringHeuristic`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignStringHeuristic.md) | A value inferred from schematic data, together with the confidence in that inference. |
-| [`DesignBooleanHeuristic`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignBooleanHeuristic.md) | A value inferred from schematic data, together with the confidence in that inference. |
+| [`DesignData`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignData.md) | The data loaded for a design: its schematic model, sheets, variants and settings. |
+| [`DesignSchematicModel`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicModel.md) | The components and nets of the base design or the selected variant. |
+| [`DesignComponent`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md) | A component in the schematic, with its properties, parameters and pins. |
+| [`DesignComponentParameter`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponentParameter.md) | A named property of a component, such as `Voltage` = `16V`. |
+| [`DesignSchematicPin`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md) | A pin of a component, with its electrical type and the net it connects to. |
+| [`DesignPinParameter`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignPinParameter.md) | A named property of a pin, such as `Role` = `Supply`. |
+| [`DesignSchematicNet`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md) | An electrical connection between pins. |
+| [`DesignSchematicNetParameter`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNetParameter.md) | A named property of a net, such as `Impedance` = `50 Ohm`. |
+| [`DesignDifferentialPair`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignDifferentialPair.md) | The positive and negative nets that carry a differential signal. |
+| [`DesignNetRule`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignNetRule.md) | A design rule attached to a net, such as `Clearance`. |
+| [`DesignNetRuleAttribute`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignNetRuleAttribute.md) | One setting of a net rule, such as `gap` = `6mil`. |
+| [`DesignVariant`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariant.md) | An assembly variant of the project, such as `Prototype` or `Production`. |
+| [`DesignVariation`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariation.md) | One difference between a variant and the base design, such as a part that is not fitted. |
+| [`DesignSchematicDocument`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicDocument.md) | A schematic sheet in the project. |
+| [`DesignConfiguration`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignConfiguration.md) | The custom checks configured for a design. |
+| [`DesignCustomCheckConfigurationItem`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignCustomCheckConfigurationItem.md) | A custom check and how its violations are reported. |
+| [`DesignStringHeuristic`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignStringHeuristic.md) | A label that Altium 365 inferred, such as a component category, and its confidence. |
+| [`DesignBooleanHeuristic`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignBooleanHeuristic.md) | A yes-or-no answer that Altium 365 inferred, such as whether a net carries power, and its confidence. |
 
 ## Classes
 
 | Name | Description |
 | --- | --- |
-| [`ValidationResult`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/ValidationResult.md) | Collects the violations a check finds and converts them to the runner response. |
+| [`ValidationResult`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/ValidationResult.md) | Collects the violations a check finds. |
 
 ---
 
@@ -488,7 +488,7 @@ Everything below is importable from `altium_api.v1`. Model classes are also avai
 
 # load_design_data
 
-Loads the design or upload named in the runner inputs and returns its design data snapshot. See [Load design data](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md#load-design-data) for the accepted inputs and variant selection.
+Loads a design and returns its data. See [Load design data](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md#load-design-data) for examples.
 
 ```python
 def load_design_data(
@@ -504,14 +504,28 @@ def load_design_data(
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `context` | `ExecutionContext` | The execution context the runner passes to `onExecute`. |
-| `input_parameters` | `dict` | The input dictionary the runner passes to `onExecute`, or your own. It must contain `project_id` or `upload_id`. If it contains both, the upload is loaded. To load a specific project revision, add `project_revision_id`. `design_id` is another name for `project_id` and is used if both are present. Keys can also be in camelCase or PascalCase, such as `projectId` or `ProjectId`. |
-| `variant_name` | `str \| None` | The name of the variant to load. Omit both selectors, or leave them blank, for the base design. |
-| `variant_id` | `str \| None` | The ID of the variant to load. |
+| `context` | `ExecutionContext` | The execution context that Altium 365 passes to `onExecute`. |
+| `input_parameters` | `dict` | The dictionary that identifies the design to load. |
+| `variant_name` | `str \| None` | The name of the variant to load. Omit it to load the base design. |
+| `variant_id` | `str \| None` | The ID of the variant to load. Use it instead of `variant_name`. |
+
+`input_parameters` must contain `project_id` or `upload_id`:
+
+* If it contains both, the upload is loaded.
+* To load a specific project revision, add `project_revision_id`.
+* `design_id` is another name for `project_id`. If both are present, `design_id` is used.
+* Keys can also be in camelCase or PascalCase, such as `projectId` or `ProjectId`.
 
 ## Returns
 
-[`DesignData`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignData.md): The loaded snapshot.
+[`DesignData`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignData.md): The loaded design data.
+
+## Raises
+
+| Exception | When |
+| --- | --- |
+| `ValueError` | `input_parameters` contains neither a project ID nor an upload ID. |
+| `RuntimeError` | The design data is still being generated or is not available. |
 
 ---
 
@@ -519,15 +533,15 @@ def load_design_data(
 
 # DesignData
 
-Represents the design data extracted from a design project.
+The data loaded for a design: its schematic model, sheets, variants and settings.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`schematic_model`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignData.md#schematic_model) | [`DesignSchematicModel`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicModel.md)` \| None` | Components and electrical connections for the selected assembly variant. |
+| [`schematic_model`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignData.md#schematic_model) | [`DesignSchematicModel`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicModel.md)` \| None` | Components and nets of the base design or the selected variant. |
 | [`schematics`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignData.md#schematics) | `tuple[`[`DesignSchematicDocument`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicDocument.md)`, ...] \| None` | Schematic sheets in the project, including their file names and links to parent sheets. |
-| [`variants`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignData.md#variants) | `tuple[`[`DesignVariant`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariant.md)`, ...] \| None` | The complete catalog of assembly variants, even when the schematic model is filtered. |
+| [`variants`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignData.md#variants) | `tuple[`[`DesignVariant`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariant.md)`, ...] \| None` | All assembly variants in the project, whichever one is loaded. |
 | [`configuration`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignData.md#configuration) | [`DesignConfiguration`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignConfiguration.md)` \| None` | Design settings for custom electrical checks, including how to report violations. |
-| [`version`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignData.md#version) | `str \| None` | Schema version of the stored design snapshot, not the SDK version or project revision. |
+| [`version`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignData.md#version) | `str \| None` | Version of the design data format, not of the SDK or the project. |
 
 ## Fields
 
@@ -535,11 +549,11 @@ Represents the design data extracted from a design project.
 
 **Type:** [`DesignSchematicModel`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicModel.md)` | None`
 
-Components and electrical connections for the selected assembly variant.
+Components and nets of the base design or the selected variant.
 
-Omitting both selectors, passing `None` or leaving both blank selects the base design.
-For a named variant, pass `variant_name` or `variant_id` to
-[load_design_data](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/load_design_data.md). Check for `None` before reading components or nets.
+The base design is loaded by default. To load a variant, pass `variant_name` or
+`variant_id` to [load_design_data](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/load_design_data.md). Check for `None` before
+reading components or nets.
 
 ### schematics
 
@@ -554,10 +568,10 @@ follow its [document](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview
 
 **Type:** `tuple[`[`DesignVariant`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariant.md)`, ...] | None`
 
-The complete catalog of assembly variants, even when the schematic model is filtered.
+All assembly variants in the project, whichever one is loaded.
 
 Use each variant's [variations](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariant.md#variations) to compare individual
-placements with the base design. `None` means the catalog is unavailable.
+components with the base design. `None` means the list is unavailable.
 
 ### configuration
 
@@ -572,10 +586,9 @@ the configured checks. These settings are not the results of a check run.
 
 **Type:** `str | None`
 
-Schema version of the stored design snapshot, not the SDK version or project revision.
+Version of the design data format, not of the SDK or the project.
 
-Use this string when comparing data formats across snapshots. It can be `None`
-when no schema version was recorded.
+It can be `None` when no version was recorded.
 
 ---
 
@@ -583,12 +596,12 @@ when no schema version was recorded.
 
 # DesignSchematicModel
 
-The schematic portion of the design, containing components and nets for the requested variant selection.
+The components and nets of the base design or the selected variant.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`components`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicModel.md#components) | `tuple[`[`DesignComponent`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md)`, ...]` | Component placements in the selected design, each with its own pins and parameters. |
-| [`nets`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicModel.md#nets) | `tuple[`[`DesignSchematicNet`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md)`, ...]` | Electrical connections in the selected design, each with its connected pins and attached rules. |
+| [`components`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicModel.md#components) | `tuple[`[`DesignComponent`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md)`, ...]` | Components in the base design or the selected variant, each with its own pins and parameters. |
+| [`nets`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicModel.md#nets) | `tuple[`[`DesignSchematicNet`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md)`, ...]` | Nets in the base design or the selected variant, each with its connected pins and attached rules. |
 
 ## Fields
 
@@ -596,16 +609,16 @@ The schematic portion of the design, containing components and nets for the requ
 
 **Type:** `tuple[`[`DesignComponent`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md)`, ...]`
 
-Component placements in the selected design, each with its own pins and parameters.
+Components in the base design or the selected variant, each with its own pins and parameters.
 
 Start here for checks that run once per component, such as checking a required
-parameter. Two placements can refer to the same library item.
+parameter. Two components can refer to the same library item.
 
 ### nets
 
 **Type:** `tuple[`[`DesignSchematicNet`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md)`, ...]`
 
-Electrical connections in the selected design, each with its connected pins and attached rules.
+Nets in the base design or the selected variant, each with its connected pins and attached rules.
 
 Start here for checks that run once per net. Following `pin.net` from every
 component instead can visit the same net many times.
@@ -616,7 +629,7 @@ component instead can visit the same net many times.
 
 # DesignComponent
 
-Represents a component in the design.
+A component in the schematic, with its properties, parameters and pins.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -624,19 +637,19 @@ Represents a component in the design.
 | [`designator`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#designator) | `str \| None` | Reference used to locate the component on the schematic, such as `R1`, `C12` or `U3`. |
 | [`comment`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#comment) | `str \| None` | Text from the schematic's Comment property, often a value, part number or short label. |
 | [`description`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#description) | `str \| None` | Free text describing the part's purpose or specifications, such as `Precision resistor, 1%, 0603`. |
-| [`type_`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#type_) | `str \| None` | The first component type tag assigned by a user in the vault. |
+| [`type_`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#type_) | `str \| None` | The first component type assigned by a user in the library. |
 | [`category`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#category) | [`DesignStringHeuristic`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignStringHeuristic.md) | Inferred component classification, such as `LED`, `Resistor` or `Amplifier`. |
 | [`group`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#group) | [`DesignStringHeuristic`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignStringHeuristic.md) | Broader family used to check related component categories together. |
-| [`is_passive`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#is_passive) | [`DesignBooleanHeuristic`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignBooleanHeuristic.md) | The semantic library's assessment of whether this individual component is passive. |
+| [`is_passive`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#is_passive) | [`DesignBooleanHeuristic`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignBooleanHeuristic.md) | Whether the component is classified as passive. |
 | [`parameters`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#parameters) | `tuple[`[`DesignComponentParameter`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponentParameter.md)`, ...]` | Named properties merged from the component and its parts, such as `Voltage` and `Tolerance`. |
 | [`pins`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#pins) | `tuple[`[`DesignSchematicPin`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md)`, ...]` | Pins from all parts of the component, including their connections to schematic nets. |
-| [`document`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#document) | [`DesignSchematicDocument`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicDocument.md) | The schematic sheet containing this placement. |
+| [`document`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#document) | [`DesignSchematicDocument`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicDocument.md) | The schematic sheet that contains the component. |
 | [`footprint`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#footprint) | `str \| None` | Name of the PCB footprint associated with the component, such as `RES_0603`. |
-| [`hierarchy_path`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#hierarchy_path) | `str \| None` | Location of the placement within the schematic hierarchy, such as `Controller > Power`. |
+| [`hierarchy_path`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#hierarchy_path) | `str \| None` | Location of the component in the schematic hierarchy, such as `Controller > Power`. |
 | [`library_component_id`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#library_component_id) | `str \| None` | Identifies the source library item across revisions. |
-| [`library_component_revision_id`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#library_component_revision_id) | `str \| None` | Identifies the specific revision of the library item used by this placement. |
+| [`library_component_revision_id`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#library_component_revision_id) | `str \| None` | Identifies the specific revision of the library item used by this component. |
 | [`mpn`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#mpn) | `str \| None` | Manufacturer part number resolved from component parameters or the part catalog. |
-| [`pins_definitions`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#pins_definitions) | `tuple[str, ...] \| None` | Compact pin descriptions from the semantic library, such as `1(Passive)` or `A1(Pwr)`. |
+| [`pins_definitions`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#pins_definitions) | `tuple[str, ...] \| None` | Short pin descriptions, such as `1(Passive)` or `A1(Pwr)`. |
 | [`value`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#value) | `str \| None` | Text resolved from component parameters, such as `10k`, `100nF` or a part identifier. |
 
 ## Fields
@@ -681,7 +694,7 @@ instead of parsing this text.
 
 **Type:** `str | None`
 
-The first component type tag assigned by a user in the vault.
+The first component type assigned by a user in the library.
 
 Unlike [category](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#category), this tag is not inferred. A component can have a
 category even when `type_` is `None`.
@@ -709,7 +722,7 @@ For example, an `LED` can belong to the `Diode` group and an `Amplifier` to the
 
 **Type:** [`DesignBooleanHeuristic`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignBooleanHeuristic.md)
 
-The semantic library's assessment of whether this individual component is passive.
+Whether the component is classified as passive.
 
 Two components with the same [category](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#category) can have different results.
 The classification is separate from the electrical type of each pin. An active
@@ -744,9 +757,9 @@ Test `passive.value`, not `passive` itself: the latter is a heuristic object.
 
 Named properties merged from the component and its parts, such as `Voltage` and `Tolerance`.
 
-Names are matched without regard to case. The first non-empty value wins, with
-component parameters checked before part parameters. A parameter can still be
-present without a usable value.
+Names are matched ignoring case. If a name appears more than once, the first value
+that is not blank is used. Component parameters are checked before part parameters. A
+parameter can still have no value.
 
 ### pins
 
@@ -761,7 +774,7 @@ resolved. Use [pins_definitions](https://marcin-czernecki.github.io/a365-erc-sdk
 
 **Type:** [`DesignSchematicDocument`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicDocument.md)
 
-The schematic sheet containing this placement.
+The schematic sheet that contains the component.
 
 Use `component.document.file_name` to identify the sheet in a report. When the
 sheet is in `project.schematics`, both references point to the same object.
@@ -779,7 +792,7 @@ standard package code.
 
 **Type:** `str | None`
 
-Location of the placement within the schematic hierarchy, such as `Controller > Power`.
+Location of the component in the schematic hierarchy, such as `Controller > Power`.
 
 Use the path to distinguish repeated instances of the same schematic sheet.
 The [document](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#document) identifies the sheet itself.
@@ -790,18 +803,19 @@ The [document](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/refere
 
 Identifies the source library item across revisions.
 
-Use this ID to find placements of the same library item. To distinguish versions
-of that item, compare [library_component_revision_id](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#library_component_revision_id).
-The item ID can be `None` when unavailable.
+Use this ID to find components that use the same library item. To distinguish
+versions of that item, compare
+[library_component_revision_id](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#library_component_revision_id). The item ID can be
+`None` when unavailable.
 
 ### library_component_revision_id
 
 **Type:** `str | None`
 
-Identifies the specific revision of the library item used by this placement.
+Identifies the specific revision of the library item used by this component.
 
-Two placements can share a library item ID but use different revisions.
-Check for `None` before comparing revision IDs.
+Two components can share a library item ID but use different revisions. Check for
+`None` before comparing revision IDs.
 
 ### mpn
 
@@ -817,7 +831,7 @@ can also be part of a single part number, so splitting on commas is unreliable.
 
 **Type:** `tuple[str, ...] | None`
 
-Compact pin descriptions from the semantic library, such as `1(Passive)` or `A1(Pwr)`.
+Short pin descriptions, such as `1(Passive)` or `A1(Pwr)`.
 
 These examples combine a pin identifier with its direction. Use [pins](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#pins)
 to read individual properties or follow electrical connections rather than
@@ -829,8 +843,8 @@ parsing the strings.
 
 Text resolved from component parameters, such as `10k`, `100nF` or a part identifier.
 
-The value is not necessarily numeric. Even zero resistance can be written as
-`0` or `0R`. Check for `None` before interpreting the text.
+The value is not necessarily a number. The same value can be written in different
+ways, such as `0` and `0R`. Check for `None` before interpreting the text.
 
 ---
 
@@ -838,7 +852,7 @@ The value is not necessarily numeric. Even zero resistance can be written as
 
 # DesignComponentParameter
 
-Represents a parameter associated with a component.
+A named property of a component, such as `Voltage` = `16V`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -854,8 +868,8 @@ Represents a parameter associated with a component.
 Key used to look up a component property, such as `Voltage` or `Tolerance`.
 
 The SDK [merges component and part parameters](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#parameters)
-without regard to case. Different names, such as `Voltage` and `Voltage Rating`,
-are still separate keys.
+ignoring case. Different names, such as `Voltage` and `Voltage Rating`, are still
+separate keys.
 
 ### value
 
@@ -863,8 +877,8 @@ are still separate keys.
 
 Text stored for the property, including any units or symbols such as `16V` or `5%`.
 
-A named parameter can have a missing or blank value. Use `(parameter.value or "").strip()`
-when a check requires nonblank text.
+A named parameter can have a missing or blank value. Use `(parameter.value or
+"").strip()` when a check requires a value that is not blank.
 
 ---
 
@@ -872,7 +886,7 @@ when a check requires nonblank text.
 
 # DesignSchematicPin
 
-Represents a pin on a component or part.
+A pin of a component, with its electrical type and the net it connects to.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -882,15 +896,15 @@ Represents a pin on a component or part.
 | [`full_name`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#full_name) | `str \| None` | Qualified pin label that typically combines the component designator and pin number. |
 | [`description`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#description) | `str \| None` | Additional text explaining the pin's purpose, such as `Active-low reset input`. |
 | [`electrical_type`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#electrical_type) | `str \| None` | Electrical classification assigned to the pin in the schematic, such as `eElectricInput`. |
-| [`component`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#component) | [`DesignComponent`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md)` \| None` | Placement that owns this pin, or `None` if the SDK cannot resolve the owner. |
+| [`component`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#component) | [`DesignComponent`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md)` \| None` | Component that owns this pin, or `None` if the SDK can't find it. |
 | [`net`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#net) | [`DesignSchematicNet`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md)` \| None` | Electrical connection shared with other pins, or `None` if no net can be resolved. |
 | [`parameters`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#parameters) | `tuple[`[`DesignPinParameter`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignPinParameter.md)`, ...]` | Named properties attached to this pin rather than to the component as a whole. |
-| [`designator`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#designator) | `str \| None` | The owning component's physical reference, falling back to its logical reference. |
+| [`designator`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#designator) | `str \| None` | Designator of the component that owns the pin, such as `U2`. |
 | [`direction`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#direction) | `str \| None` | Short label derived from the pin's electrical type, such as `In`, `Out` or `BiDir`. |
 | [`document`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#document) | [`DesignSchematicDocument`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicDocument.md) | Schematic sheet on which the pin appears. |
 | [`functions`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#functions) | `tuple[str, ...] \| None` | Named functions defined for this pin, which can have more than one role. |
 | [`is_no_connect`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#is_no_connect) | `bool \| None` | Indicates whether the designer explicitly marked the pin as intentionally unconnected. |
-| [`propagation_delay`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#propagation_delay) | `float \| None` | Signal delay recorded for this pin, not the total delay along a connected net. |
+| [`propagation_delay`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md#propagation_delay) | `float \| None` | Signal delay of this pin in seconds, not the total delay along the connected net. |
 
 ## Fields
 
@@ -952,7 +966,7 @@ for examples of the corresponding direction labels.
 
 **Type:** [`DesignComponent`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md)` | None`
 
-Placement that owns this pin, or `None` if the SDK cannot resolve the owner.
+Component that owns this pin, or `None` if the SDK can't find it.
 
 When iterating over `net.pins`, follow `pin.component` to inspect the connected
 component's category or parameters.
@@ -980,9 +994,9 @@ tuple means there are no pin parameters to inspect.
 
 **Type:** `str | None`
 
-The owning component's physical reference, falling back to its logical reference.
+Designator of the component that owns the pin, such as `U2`.
 
-For a pin labeled `U2-3`, the designator is typically `U2`, not `3`.
+For a pin labeled `U2-3`, the designator is typically `U2`, not `3`. This is the physical designator if there is one, and the logical designator otherwise.
 
 ### direction
 
@@ -1025,10 +1039,15 @@ the source did not supply this information. Check [net](https://marcin-czernecki
 
 **Type:** `float | None`
 
-Signal delay recorded for this pin, not the total delay along a connected net.
+Signal delay of this pin in seconds, not the total delay along the connected net.
 
-Check `pin.propagation_delay is not None` before using it in a calculation.
-A numeric value of `0` passes this check; a missing value does not.
+For example, a delay of 25 ps is `2.5e-11`. If no delay is set in the schematic, the
+value is usually `0`. It can also be `None`, so check it before using it in a calculation:
+
+```python
+if pin.propagation_delay is not None:
+    print(f"{pin.propagation_delay * 1e12:.1f} ps")
+```
 
 ---
 
@@ -1036,7 +1055,7 @@ A numeric value of `0` passes this check; a missing value does not.
 
 # DesignPinParameter
 
-Represents a parameter associated with a pin.
+A named property of a pin, such as `Role` = `Supply`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -1067,19 +1086,19 @@ The key can be present even if the text is missing or blank.
 
 # DesignSchematicNet
 
-Represents a net (electrical connection) in the design.
+An electrical connection between pins.
 
-Use `pins` to inspect electrical connections and `rules` for attached design rules.
+Use `pins` to see what the net connects and `rules` to see its design rules.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`net_id`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#net_id) | `str` | Identifier assigned to the base-design net for this generation of design data. |
+| [`net_id`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#net_id) | `str` | ID of the net. |
 | [`name`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#name) | `str \| None` | Net label, such as `GND`, `+5V` or an automatically generated name like `NetR8_1`. |
 | [`pins`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#pins) | `tuple[`[`DesignSchematicPin`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md)`, ...]` | Pins connected through this net, including pins on different components. |
 | [`parameters`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#parameters) | `tuple[`[`DesignSchematicNetParameter`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNetParameter.md)`, ...]` | Named properties assigned to the connection as a whole, such as a target impedance. |
 | [`rules`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#rules) | `tuple[`[`DesignNetRule`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignNetRule.md)`, ...]` | Design rules attached to the net, with the settings for each rule. |
 | [`diff_pair`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#diff_pair) | [`DesignDifferentialPair`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignDifferentialPair.md)` \| None` | Differential pair containing this net, or `None` if no pair is available. |
-| [`diff_pair_classes`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#diff_pair_classes) | `tuple[str, ...] \| None` | Class names the semantic library resolved for the differential pair. |
+| [`diff_pair_classes`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#diff_pair_classes) | `tuple[str, ...] \| None` | Names of the classes the differential pair belongs to. |
 | [`is_power`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#is_power) | [`DesignBooleanHeuristic`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignBooleanHeuristic.md) | Inferred membership in the power distribution network, including supply rails and ground. |
 | [`net_classes`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#net_classes) | `tuple[str, ...] \| None` | Names of the classes this net belongs to, such as `POWER` or `DATA[0..7]`. |
 | [`scope`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#scope) | `str \| None` | Where the connection applies within the schematic hierarchy. |
@@ -1090,10 +1109,9 @@ Use `pins` to inspect electrical connections and `rules` for attached design rul
 
 **Type:** `str`
 
-Identifier assigned to the base-design net for this generation of design data.
+ID of the net. It can change when the design data is regenerated.
 
-Use it to compare references within a snapshot. Do not assume it stays the same
-after the design data is regenerated.
+Use it to compare nets in the same loaded design.
 
 ### name
 
@@ -1101,7 +1119,7 @@ after the design data is regenerated.
 
 Net label, such as `GND`, `+5V` or an automatically generated name like `NetR8_1`.
 
-A name can be `None`. To inspect how the service classified the net, use
+A name can be `None`. To see how Altium 365 classified the net, use
 [is_power](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#is_power) instead of relying on a naming convention.
 
 ### pins
@@ -1138,8 +1156,7 @@ violations found by a check.
 
 Differential pair containing this net, or `None` if no pair is available.
 
-The result is an object, not a Boolean. Either side can be unresolved, so
-check both references before comparing the nets.
+Either net in the pair can be `None`, so check both before comparing them.
 
 ```python
 pair = net.diff_pair
@@ -1152,7 +1169,7 @@ if pair is not None:
 
 **Type:** `tuple[str, ...] | None`
 
-Class names the semantic library resolved for the differential pair.
+Names of the classes the differential pair belongs to.
 
 Use [diff_pair](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#diff_pair) to find the two nets themselves. An empty tuple
 lists no classes; `None` means class information is unavailable.
@@ -1176,8 +1193,8 @@ for a check that uses both the value and its confidence.
 
 Names of the classes this net belongs to, such as `POWER` or `DATA[0..7]`.
 
-Class membership is separate from [is_power](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#is_power). To check a naming
-convention for one class, test membership rather than comparing the entire tuple.
+Class membership is separate from [is_power](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicNet.md#is_power). To check whether a net
+belongs to a class, use `in`.
 
 ```python
 if "POWER" in (net.net_classes or ()):
@@ -1204,7 +1221,7 @@ Where the connection applies within the schematic hierarchy.
 
 # DesignSchematicNetParameter
 
-Represents a parameter associated with a net.
+A named property of a net, such as `Impedance` = `50 Ohm`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -1236,7 +1253,7 @@ text before interpreting units.
 
 # DesignDifferentialPair
 
-Represents a differential pair and its associated positive and negative nets.
+The positive and negative nets that carry a differential signal.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -1269,7 +1286,7 @@ Check for `None` before reading the net's properties.
 
 # DesignNetRule
 
-Represents a rule associated with a net.
+A design rule attached to a net, such as `Clearance`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -1301,7 +1318,7 @@ Use it to select a rule before interpreting its settings.
 
 # DesignNetRuleAttribute
 
-Represents an attribute associated with a rule.
+One setting of a net rule, such as `gap` = `6mil`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -1333,13 +1350,13 @@ same unit rather than comparing the strings.
 
 # DesignVariant
 
-Represents a project variant in the design.
+An assembly variant of the project, such as `Prototype` or `Production`.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`variant_id`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariant.md#variant_id) | `str` | Identifier used to load a particular assembly variant without matching its name. |
-| [`variant_name`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariant.md#variant_name) | `str` | Human-readable assembly option, such as `Prototype` or `Production`. |
-| [`variations`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariant.md#variations) | `tuple[`[`DesignVariation`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariation.md)`, ...]` | Placement-level changes for this assembly relative to the base design. |
+| [`variant_id`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariant.md#variant_id) | `str` | ID of the variant. |
+| [`variant_name`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariant.md#variant_name) | `str` | Name of the variant, such as `Prototype` or `Production`. |
+| [`variations`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariant.md#variations) | `tuple[`[`DesignVariation`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariation.md)`, ...]` | Differences between this variant and the base design, one for each changed component. |
 
 ## Fields
 
@@ -1347,7 +1364,7 @@ Represents a project variant in the design.
 
 **Type:** `str`
 
-Identifier used to load a particular assembly variant without matching its name.
+ID of the variant. Use it to load the variant without relying on its name.
 
 Pass it as a keyword argument: `load_design_data(context, input_parameters, variant_id=variant.variant_id)`.
 
@@ -1355,20 +1372,20 @@ Pass it as a keyword argument: `load_design_data(context, input_parameters, vari
 
 **Type:** `str`
 
-Human-readable assembly option, such as `Prototype` or `Production`.
+Name of the variant, such as `Prototype` or `Production`.
 
 Pass `variant_name="Production"` to [load_design_data](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/load_design_data.md) to
-inspect that assembly. Omit both selectors to inspect the base design.
+inspect that assembly. Omit it to inspect the base design.
 
 ### variations
 
 **Type:** `tuple[`[`DesignVariation`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariation.md)`, ...]`
 
-Placement-level changes for this assembly relative to the base design.
+Differences between this variant and the base design, one for each changed component.
 
-Inspect [kind](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariation.md#kind) to distinguish omitted components
-from replacements. For the full set of placements, load this variant's
-schematic model rather than iterating only over its variations.
+Inspect [kind](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariation.md#kind) to distinguish omitted components from
+replacements. To get all components of the variant, load the variant and use its
+schematic model.
 
 ---
 
@@ -1376,13 +1393,13 @@ schematic model rather than iterating only over its variations.
 
 # DesignVariation
 
-Represents a variation applied to a component within a project variant.
+One difference between a variant and the base design, such as a part that is not fitted.
 
 | Field | Type | Description |
 | --- | --- | --- |
 | [`component`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariation.md#component) | [`DesignComponent`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md)` \| None` | Part fitted in this assembly, including any substitute, or `None` for an omitted part. |
-| [`kind`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariation.md#kind) | `str` | How the assembly variant changes a placement relative to the base design. |
-| [`no_variant_component`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariation.md#no_variant_component) | [`DesignComponent`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md) | Original placement before the assembly variant is applied. |
+| [`kind`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariation.md#kind) | `str` | How the variant changes the component compared with the base design. |
+| [`no_variant_component`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariation.md#no_variant_component) | [`DesignComponent`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md) | Original component before the variant is applied. |
 
 ## Fields
 
@@ -1409,7 +1426,7 @@ for change in variant.variations:
 
 **Type:** `str`
 
-How the assembly variant changes a placement relative to the base design.
+How the variant changes the component compared with the base design.
 
 | Known value | Effect |
 | --- | --- |
@@ -1424,7 +1441,7 @@ treating every unrecognized value as an alternate part.
 
 **Type:** [`DesignComponent`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md)
 
-Original placement before the assembly variant is applied.
+Original component before the variant is applied.
 
 Use this object's designator to identify an omitted part, even when
 [component](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariation.md#component) is `None`.
@@ -1435,7 +1452,7 @@ Use this object's designator to identify an omitted part, even when
 
 # DesignSchematicDocument
 
-Represents a schematic document in the design.
+A schematic sheet in the project.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -1460,7 +1477,7 @@ on that sheet without relying on the file name.
 
 Schematic file name, such as `Power.SchDoc`, suitable for display in a report.
 
-To distinguish placements on repeated instances of a sheet, also inspect the
+To distinguish components on repeated instances of a sheet, also inspect the
 component's [hierarchy_path](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#hierarchy_path).
 
 ### parent_documents
@@ -1479,7 +1496,7 @@ empty tuple means no parent was resolved, not necessarily that the sheet is a ro
 
 # DesignConfiguration
 
-Represents the configuration settings for a design.
+The custom checks configured for a design.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -1503,7 +1520,7 @@ listed; it does not mean the design passed validation.
 
 # DesignCustomCheckConfigurationItem
 
-Represents a custom check configuration item in the design.
+A custom check and how its violations are reported.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -1550,15 +1567,13 @@ This names the check itself, not the reason reported for an individual violation
 
 # DesignStringHeuristic
 
-A value inferred from schematic data, together with the confidence in that inference.
-
-A text classification inferred by the service, such as a component category or group.
+A label that Altium 365 inferred, such as a component category, and its confidence.
 
 Also importable as `StringHeuristic`.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`confidence`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignStringHeuristic.md#confidence) | `str` | How much confidence the service assigns to the label, not a guarantee that the label is correct. |
+| [`confidence`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignStringHeuristic.md#confidence) | `str` | How confident Altium 365 is in the label. |
 | [`value`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignStringHeuristic.md#value) | `str \| None` | Inferred label, such as `LED` for a component category or `Diode` for its group. |
 
 ## Fields
@@ -1567,11 +1582,11 @@ Also importable as `StringHeuristic`.
 
 **Type:** `str`
 
-How much confidence the service assigns to the label, not a guarantee that the label is correct.
+How confident Altium 365 is in the label. Even a `HIGH` confidence label can be wrong.
 
-Known labels are `HIGH`, `MEDIUM`, `LOW` and `UNKNOWN`. Allow for new labels.
-See [Use inferred values](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md#use-inferred-values)
-for how to use confidence in a check.
+Known levels are `HIGH`, `MEDIUM`, `LOW` and `UNKNOWN`. Allow for new levels. See
+[Use inferred values](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md#use-inferred-values) for how to use confidence
+in a check.
 
 ### value
 
@@ -1579,9 +1594,8 @@ for how to use confidence in a check.
 
 Inferred label, such as `LED` for a component category or `Diode` for its group.
 
-`None` means no label was returned. The service can also return the literal
-string `"Unknown"`, so checking only for non-empty text does not establish
-that the classification is useful.
+`None` means no label was returned. Altium 365 can also return the string
+`"Unknown"`, so check for both.
 
 ---
 
@@ -1589,15 +1603,13 @@ that the classification is useful.
 
 # DesignBooleanHeuristic
 
-A value inferred from schematic data, together with the confidence in that inference.
-
-A Boolean inferred by the service, such as whether a net carries power.
+A yes-or-no answer that Altium 365 inferred, such as whether a net carries power, and its confidence.
 
 Also importable as `BooleanHeuristic`.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| [`confidence`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignBooleanHeuristic.md#confidence) | `str` | How much confidence the service assigns to the answer, independently of whether it is positive or negative. |
+| [`confidence`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignBooleanHeuristic.md#confidence) | `str` | How confident Altium 365 is in the answer, whether it is `True` or `False`. |
 | [`value`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignBooleanHeuristic.md#value) | `bool \| None` | The inferred answer to a yes-or-no question, or `None` if no answer is available. |
 
 ## Fields
@@ -1606,7 +1618,7 @@ Also importable as `BooleanHeuristic`.
 
 **Type:** `str`
 
-How much confidence the service assigns to the answer, independently of whether it is positive or negative.
+How confident Altium 365 is in the answer, whether it is `True` or `False`.
 
 Known levels are `HIGH`, `MEDIUM`, `LOW` and `UNKNOWN`. An answer of `True`
 or `False` can still have `UNKNOWN` confidence. Allow for new levels.
@@ -1627,7 +1639,7 @@ to select only negative answers. `not result.value` would also match `None`.
 
 # ValidationResult
 
-Collects the violations a check finds and converts them to the runner response. Create one per run and return it from `onExecute`. See [Custom Validation](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/checks.md).
+Collects the violations a check finds. Create one per run and return it from `onExecute`. See [Custom Validation](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/checks.md).
 
 ```python
 ValidationResult()
@@ -1644,7 +1656,7 @@ add_violation(
 ) -> None
 ```
 
-Attaches a human-readable reason to a component, net, pin or variant. Pass the object itself, not its ID. Other objects raise `TypeError`.
+Adds a violation with a message and the affected component, net, pin or variant. Pass the object itself, not its ID. Other objects raise `TypeError`.
 
 | Parameter | Type |
 | --- | --- |
@@ -1657,4 +1669,4 @@ Attaches a human-readable reason to a component, net, pin or variant. Pass the o
 to_result() -> dict[str, str]
 ```
 
-Groups the violations by document and reason. Returns a dictionary whose `violations` value is a JSON string; an empty result contains `"[]"`. The runner calls this method when `onExecute` returns a `ValidationResult`.
+Groups the violations by document and message. Returns a dictionary whose `violations` value is a JSON string; an empty result contains `"[]"`. Altium 365 calls this method when `onExecute` returns a `ValidationResult`.

@@ -1,6 +1,6 @@
 # DesignComponent
 
-Represents a component in the design.
+A component in the schematic, with its properties, parameters and pins.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -8,19 +8,19 @@ Represents a component in the design.
 | [`designator`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#designator) | `str \| None` | Reference used to locate the component on the schematic, such as `R1`, `C12` or `U3`. |
 | [`comment`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#comment) | `str \| None` | Text from the schematic's Comment property, often a value, part number or short label. |
 | [`description`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#description) | `str \| None` | Free text describing the part's purpose or specifications, such as `Precision resistor, 1%, 0603`. |
-| [`type_`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#type_) | `str \| None` | The first component type tag assigned by a user in the vault. |
+| [`type_`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#type_) | `str \| None` | The first component type assigned by a user in the library. |
 | [`category`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#category) | [`DesignStringHeuristic`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignStringHeuristic.md) | Inferred component classification, such as `LED`, `Resistor` or `Amplifier`. |
 | [`group`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#group) | [`DesignStringHeuristic`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignStringHeuristic.md) | Broader family used to check related component categories together. |
-| [`is_passive`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#is_passive) | [`DesignBooleanHeuristic`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignBooleanHeuristic.md) | The semantic library's assessment of whether this individual component is passive. |
+| [`is_passive`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#is_passive) | [`DesignBooleanHeuristic`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignBooleanHeuristic.md) | Whether the component is classified as passive. |
 | [`parameters`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#parameters) | `tuple[`[`DesignComponentParameter`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponentParameter.md)`, ...]` | Named properties merged from the component and its parts, such as `Voltage` and `Tolerance`. |
 | [`pins`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#pins) | `tuple[`[`DesignSchematicPin`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicPin.md)`, ...]` | Pins from all parts of the component, including their connections to schematic nets. |
-| [`document`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#document) | [`DesignSchematicDocument`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicDocument.md) | The schematic sheet containing this placement. |
+| [`document`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#document) | [`DesignSchematicDocument`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicDocument.md) | The schematic sheet that contains the component. |
 | [`footprint`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#footprint) | `str \| None` | Name of the PCB footprint associated with the component, such as `RES_0603`. |
-| [`hierarchy_path`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#hierarchy_path) | `str \| None` | Location of the placement within the schematic hierarchy, such as `Controller > Power`. |
+| [`hierarchy_path`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#hierarchy_path) | `str \| None` | Location of the component in the schematic hierarchy, such as `Controller > Power`. |
 | [`library_component_id`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#library_component_id) | `str \| None` | Identifies the source library item across revisions. |
-| [`library_component_revision_id`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#library_component_revision_id) | `str \| None` | Identifies the specific revision of the library item used by this placement. |
+| [`library_component_revision_id`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#library_component_revision_id) | `str \| None` | Identifies the specific revision of the library item used by this component. |
 | [`mpn`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#mpn) | `str \| None` | Manufacturer part number resolved from component parameters or the part catalog. |
-| [`pins_definitions`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#pins_definitions) | `tuple[str, ...] \| None` | Compact pin descriptions from the semantic library, such as `1(Passive)` or `A1(Pwr)`. |
+| [`pins_definitions`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#pins_definitions) | `tuple[str, ...] \| None` | Short pin descriptions, such as `1(Passive)` or `A1(Pwr)`. |
 | [`value`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#value) | `str \| None` | Text resolved from component parameters, such as `10k`, `100nF` or a part identifier. |
 
 ## Fields
@@ -65,7 +65,7 @@ instead of parsing this text.
 
 **Type:** `str | None`
 
-The first component type tag assigned by a user in the vault.
+The first component type assigned by a user in the library.
 
 Unlike [category](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#category), this tag is not inferred. A component can have a
 category even when `type_` is `None`.
@@ -93,7 +93,7 @@ For example, an `LED` can belong to the `Diode` group and an `Amplifier` to the
 
 **Type:** [`DesignBooleanHeuristic`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignBooleanHeuristic.md)
 
-The semantic library's assessment of whether this individual component is passive.
+Whether the component is classified as passive.
 
 Two components with the same [category](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#category) can have different results.
 The classification is separate from the electrical type of each pin. An active
@@ -128,9 +128,9 @@ Test `passive.value`, not `passive` itself: the latter is a heuristic object.
 
 Named properties merged from the component and its parts, such as `Voltage` and `Tolerance`.
 
-Names are matched without regard to case. The first non-empty value wins, with
-component parameters checked before part parameters. A parameter can still be
-present without a usable value.
+Names are matched ignoring case. If a name appears more than once, the first value
+that is not blank is used. Component parameters are checked before part parameters. A
+parameter can still have no value.
 
 ### pins
 
@@ -145,7 +145,7 @@ resolved. Use [pins_definitions](https://marcin-czernecki.github.io/a365-erc-sdk
 
 **Type:** [`DesignSchematicDocument`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignSchematicDocument.md)
 
-The schematic sheet containing this placement.
+The schematic sheet that contains the component.
 
 Use `component.document.file_name` to identify the sheet in a report. When the
 sheet is in `project.schematics`, both references point to the same object.
@@ -163,7 +163,7 @@ standard package code.
 
 **Type:** `str | None`
 
-Location of the placement within the schematic hierarchy, such as `Controller > Power`.
+Location of the component in the schematic hierarchy, such as `Controller > Power`.
 
 Use the path to distinguish repeated instances of the same schematic sheet.
 The [document](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#document) identifies the sheet itself.
@@ -174,18 +174,19 @@ The [document](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/refere
 
 Identifies the source library item across revisions.
 
-Use this ID to find placements of the same library item. To distinguish versions
-of that item, compare [library_component_revision_id](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#library_component_revision_id).
-The item ID can be `None` when unavailable.
+Use this ID to find components that use the same library item. To distinguish
+versions of that item, compare
+[library_component_revision_id](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#library_component_revision_id). The item ID can be
+`None` when unavailable.
 
 ### library_component_revision_id
 
 **Type:** `str | None`
 
-Identifies the specific revision of the library item used by this placement.
+Identifies the specific revision of the library item used by this component.
 
-Two placements can share a library item ID but use different revisions.
-Check for `None` before comparing revision IDs.
+Two components can share a library item ID but use different revisions. Check for
+`None` before comparing revision IDs.
 
 ### mpn
 
@@ -201,7 +202,7 @@ can also be part of a single part number, so splitting on commas is unreliable.
 
 **Type:** `tuple[str, ...] | None`
 
-Compact pin descriptions from the semantic library, such as `1(Passive)` or `A1(Pwr)`.
+Short pin descriptions, such as `1(Passive)` or `A1(Pwr)`.
 
 These examples combine a pin identifier with its direction. Use [pins](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#pins)
 to read individual properties or follow electrical connections rather than
@@ -213,5 +214,5 @@ parsing the strings.
 
 Text resolved from component parameters, such as `10k`, `100nF` or a part identifier.
 
-The value is not necessarily numeric. Even zero resistance can be written as
-`0` or `0R`. Check for `None` before interpreting the text.
+The value is not necessarily a number. The same value can be written in different
+ways, such as `0` and `0R`. Check for `None` before interpreting the text.

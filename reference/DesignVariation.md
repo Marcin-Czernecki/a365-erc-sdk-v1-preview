@@ -1,12 +1,12 @@
 # DesignVariation
 
-Represents a variation applied to a component within a project variant.
+One difference between a variant and the base design, such as a part that is not fitted.
 
 | Field | Type | Description |
 | --- | --- | --- |
 | [`component`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariation.md#component) | [`DesignComponent`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md)` \| None` | Part fitted in this assembly, including any substitute, or `None` for an omitted part. |
-| [`kind`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariation.md#kind) | `str` | How the assembly variant changes a placement relative to the base design. |
-| [`no_variant_component`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariation.md#no_variant_component) | [`DesignComponent`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md) | Original placement before the assembly variant is applied. |
+| [`kind`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariation.md#kind) | `str` | How the variant changes the component compared with the base design. |
+| [`no_variant_component`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariation.md#no_variant_component) | [`DesignComponent`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md) | Original component before the variant is applied. |
 
 ## Fields
 
@@ -33,7 +33,7 @@ for change in variant.variations:
 
 **Type:** `str`
 
-How the assembly variant changes a placement relative to the base design.
+How the variant changes the component compared with the base design.
 
 | Known value | Effect |
 | --- | --- |
@@ -48,7 +48,7 @@ treating every unrecognized value as an alternate part.
 
 **Type:** [`DesignComponent`](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md)
 
-Original placement before the assembly variant is applied.
+Original component before the variant is applied.
 
 Use this object's designator to identify an omitted part, even when
 [component](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignVariation.md#component) is `None`.

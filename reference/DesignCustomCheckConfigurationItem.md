@@ -1,6 +1,6 @@
 # DesignCustomCheckConfigurationItem
 
-Represents a custom check configuration item in the design.
+A custom check and how its violations are reported.
 
 | Field | Type | Description |
 | --- | --- | --- |
