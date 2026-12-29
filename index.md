@@ -177,6 +177,8 @@ A parameter can exist without a value.
 3. Define what counts as a violation, and report it on the affected object.
 4. Test the rule with a known passing case and a known failing case.
 
+You can also write checks in Visual Studio Code with the [VS Code extension](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/vscode_extension.md).
+
 ### Check a required parameter
 
 Replace the default script with the following rule. Set `TARGET` to the

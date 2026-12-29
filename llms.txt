@@ -7,6 +7,7 @@
 - [Getting started with custom electrical rule checks](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/index.md): Create a custom electrical rule check in Altium 365 and test it on a project.
 - [Design Model](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/altium_api.md): Load a design with altium_api.v1 and follow its components, pins, nets, variants and documents.
 - [Custom Validation](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/checks.md): Report rule violations against components, nets, pins and variants with ValidationResult.
+- [VS Code Extension](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/vscode_extension.md): Write custom electrical rule checks in Visual Studio Code with the extension for the Altium Python SDK.
 
 ## Reference
 
