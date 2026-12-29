@@ -163,8 +163,7 @@ for component in components:
             print(parameter.name, parameter.value)
 ```
 
-Names must match in full: `Voltage` does not match `Voltage Rating`. A parameter
-can also exist without a value.
+A parameter can exist without a value.
 
 ### Variants and inferred values
 

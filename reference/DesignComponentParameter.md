@@ -15,9 +15,8 @@ A named property of a component, such as `Voltage` = `16V`.
 
 Key used to look up a component property, such as `Voltage` or `Tolerance`.
 
-The SDK [merges component and part parameters](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#parameters)
-ignoring case. Different names, such as `Voltage` and `Voltage Rating`, are still
-separate keys.
+The SDK [merges component and part parameters](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignComponent.md#parameters),
+ignoring case.
 
 ### value
 
