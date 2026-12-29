@@ -34,6 +34,9 @@ result.add_violation("Component has no designator", component)
 The object can be a component, pin, net or variant. Pass the object itself, not
 its ID. Any other type raises `TypeError`.
 
+If your rule checks something else, report the violation on a related object. For
+example, report a differential pair issue on one of its nets.
+
 ## What the result contains
 
 Altium 365 converts the returned result to JSON. Violations are grouped if they

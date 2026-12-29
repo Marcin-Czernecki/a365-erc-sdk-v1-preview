@@ -10,8 +10,8 @@ calls it once per run. `context` provides access to Altium 365, and
 `input_parameters` contains the run inputs, including the project ID.
 
 1. Pass both arguments to [load_design_data](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/load_design_data.md) to load the design.
-2. Apply your rule to the components, pins or nets in `project.schematic_model`.
-3. For each violation, call [result.add_violation()](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/ValidationResult.md#add_violation) with a message and the affected object. Pass the object itself, not its ID or designator.
+2. Apply your rule to the design data, such as the components, pins and nets in `project.schematic_model`.
+3. For each violation, call [result.add_violation()](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/ValidationResult.md#add_violation) with a message and the affected component, pin, net or variant. Pass the object itself, not its ID or designator.
 4. Return the [ValidationResult](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/ValidationResult.md), even if it is empty.
 
 ## Create and test a check
