@@ -27,10 +27,40 @@ calls it once per run. `context` provides access to Altium 365, and
 
 ### Test violation reporting
 
-The editor opens with a default script. `onExecute` loads the design, and
-`_sample_erc_check` contains the rule. The rule prints the component count and reports a
-sample violation on the first component. Run the script without changes to confirm
-that reporting works.
+The editor opens with a default script. It is shown here without comments:
+
+```python
+from altium import ExecutionContext
+from altium_api.v1 import DesignData, ValidationResult, load_design_data
+
+
+def _sample_erc_check(design_data: DesignData) -> ValidationResult:
+    schematic = design_data.schematic_model
+    components = schematic.components if schematic is not None else ()
+    print(f"Sample template check started: components={len(components)}")
+
+    validation_result = ValidationResult()
+    if components:
+        validation_result.add_violation(
+            "Example validation violation (template example)",
+            components[0],
+        )
+    else:
+        print("No components found, so the sample violation was skipped")
+
+    return validation_result
+
+
+def onExecute(context: ExecutionContext, input_parameters: dict) -> ValidationResult:
+    print("Fetching design data")
+    design_data = load_design_data(context, input_parameters)
+    validation_result = _sample_erc_check(design_data)
+    return validation_result
+```
+
+`onExecute` loads the design, and `_sample_erc_check` contains the rule. The rule
+prints the component count and reports a sample violation on the first component. Run
+the script without changes to confirm that reporting works.
 
 Select **Save**, then **Test Run**. In **Script Run Parameters**, open the
 **Value** list next to **ProjectId** and select a project with at least one
