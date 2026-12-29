@@ -27,33 +27,12 @@ calls it once per run. `context` provides access to Altium 365, and
 
    ![Assign menu with the Create Script and Create Text Rule options](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-2-b591a5fde9fed46753d8781651392cd8.png)
 
-:::note
-The editor opens with a default script. It always reports a violation on the
-first component, so you can confirm that reporting works.
-:::
-
 ### Test violation reporting
 
-Replace the default script with the following Altium Python SDK v1 example.
-It also prints the component count to the **Console**.
-
-```python
-from altium_api.v1 import ValidationResult, load_design_data
-
-
-def onExecute(context, input_parameters):
-    print("Fetching design data")
-    project = load_design_data(context, input_parameters)
-    model = project.schematic_model
-    if model is None:
-        raise RuntimeError("No schematic model is available for this project")
-
-    result = ValidationResult()
-    print(f"Components: {len(model.components)}")
-    if model.components:
-        result.add_violation("Test violation: first component", model.components[0])
-    return result
-```
+The editor opens with a default script. `onExecute` loads the design, and
+`_sample_erc_check` contains the rule. The rule prints the component count and reports a
+sample violation on the first component. Run the script without changes to confirm
+that reporting works.
 
 Select **Save**, then **Test Run**. In **Script Run Parameters**, open the
 **Value** list next to **ProjectId** and select a project with at least one
@@ -64,18 +43,23 @@ schematic component. Select **Run**.
 ### Verify the result
 
 **Console** displays output from `print()`, along with progress messages from
-the loader. In this example, `Components: 3` means that the base design
-contains three components.
+the loader:
 
-![Console tab showing the component count](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-4.png)
+```text
+Fetching design data
+Preparing query
+Returning data
+Sample template check started: components=340
+```
+
+In this example, the base design contains 340 components.
 
 **Response** displays the script result. For a design with at least one
-component, the `violations` entry contains `Test violation: first component`.
+component, the `violations` entry contains `Example validation violation (template example)`.
 
-![Response tab showing the test violation](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-5.png)
+![Response tab showing the sample violation](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-4-47e2393178e9e36eadeca88a2f45ef97.png)
 
-If the component count is zero, the script returns an empty result. If the
-schematic model is unavailable, the script raises an error.
+If the design has no schematic or no components, the script returns an empty result.
 
 ### View the violation on the schematic
 
@@ -85,15 +69,15 @@ violation in the design.
 1. Return to **Admin > Extension Points > Project** and select the **Validation** tab.
 2. Open the three-dot menu for the check and select **Test**.
 
-   ![Three-dot menu of a check with the Test option](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-6-d940e58f2ec53833d6c8430510118b0d.png)
+   ![Three-dot menu of a check with the Test option](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-5-d940e58f2ec53833d6c8430510118b0d.png)
 
 3. Select a project in the **Value** list, then select **Test**. A notification shows that the check is running.
 
-   ![Test Script dialog with the ProjectId parameter](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-7-228ce3498cc7872741d12e8b3ecd742a.png)
+   ![Test Script dialog with the ProjectId parameter](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-6-228ce3498cc7872741d12e8b3ecd742a.png)
 
 4. When the notification changes to **Run successful**, select **Open Design**.
 
-   ![Run successful notification with the Open Design button](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-8-90fece3a98f9c67f7af0156037915feb.png)
+   ![Run successful notification with the Open Design button](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-7-90fece3a98f9c67f7af0156037915feb.png)
 
 :::note
 **Run successful** means that the script finished without a runtime exception. It
@@ -102,41 +86,40 @@ does not mean that the design has no violations.
 
 The design opens at the violation, with the affected object highlighted on the
 schematic. The **ERC Report** panel shows the message, the report level, the check
-name and the affected objects. The example below shows the violation from the
-default script.
+name and the affected objects.
 
-![Schematic with component C1 highlighted and the ERC Report panel open](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-9-fe945e647c9c5b06a6c31ce460a06c2e.png)
+![Schematic with component C1 highlighted and the ERC Report panel open](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/assets/images/screenshot-8-fe945e647c9c5b06a6c31ce460a06c2e.png)
 
 ## Work with design data
 
 ### Design data
 
-`load_design_data` returns a [DesignData](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignData.md) object, named
-`project` in these examples. It lists the schematic sheets in `project.schematics` and
-the design variants in `project.variants`. Project settings are available
-in `project.configuration`.
+`load_design_data` returns a [DesignData](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/reference/DesignData.md) object. The
+default script names it `design_data`; the other examples in this guide use `project`.
+`project.schematics` lists the schematic sheets, and `project.variants` lists the design
+variants. Project settings are available in `project.configuration`.
 
 For electrical checks, use `project.schematic_model` to access components,
 pins and nets.
 
-The script in [Test violation reporting](https://marcin-czernecki.github.io/a365-erc-sdk-v1-preview/index.md#test-violation-reporting) assigns
-`project.schematic_model` to `model`. To try one of the next two
-examples, insert it in that script just above `result = ValidationResult()`, at
-the same indentation level.
+The default script assigns the schematic model to `schematic` and its components to
+`components`. To try one of the next two examples, insert it in
+`_sample_erc_check` just above `validation_result = ValidationResult()`, at the same
+indentation level.
 
 ### Components, pins and nets
 
-Start with `model.components` for a check that applies to each component. Use
+Start with `components` for a check that applies to each component. Use
 `component.pins` and `pin.net` to find the net each pin connects to.
 
 ```python
-for component in model.components:
+for component in components:
     for pin in component.pins:
         if pin.net is not None:
             print(component.designator, pin.number, pin.net.name)
 ```
 
-For a check that applies once per net, iterate over `model.nets` instead.
+For a check that applies once per net, iterate over `schematic.nets` instead.
 Several pins can refer to the same net.
 
 ### Parameters
@@ -146,7 +129,7 @@ and a value. To confirm the parameter names used in a project, print them
 for a specific component:
 
 ```python
-for component in model.components:
+for component in components:
     if component.designator == "U1":
         for parameter in component.parameters:
             print(parameter.name, parameter.value)
@@ -169,7 +152,7 @@ can also exist without a value.
 
 ### Check a required parameter
 
-Replace the test script with the following rule. Set `TARGET` to the
+Replace the default script with the following rule. Set `TARGET` to the
 designator of the component to check. The default is `U1`.
 
 The rule looks for a parameter named `Voltage`, ignoring case. It checks that
